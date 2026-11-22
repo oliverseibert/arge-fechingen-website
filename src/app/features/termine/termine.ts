@@ -6,22 +6,16 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import {
-  EVENT_CATEGORIES,
-  EventCategory,
-  EventsService,
-  isUpcoming,
-} from '../../data/events.service';
+import { EVENT_CATEGORIES, EventCategory, EventsService } from '../../data/events.service';
 import { SeoService } from '../../core/seo.service';
-import { EventMonthList } from '../../shared/event-month-list';
-import { Icon } from '../../shared/icon';
+import { EventOverview } from '../../shared/event-overview';
 import { PageHeader } from '../../shared/page-header';
 
 type Filter = EventCategory | 'alle';
 
 @Component({
   selector: 'app-termine',
-  imports: [PageHeader, Icon, EventMonthList],
+  imports: [PageHeader, EventOverview],
   templateUrl: './termine.html',
   styleUrl: './termine.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,17 +28,14 @@ export class Termine {
     ...EVENT_CATEGORIES,
   ];
   protected readonly filter = signal<Filter>('alle');
-  protected readonly showPast = signal(false);
 
   protected readonly events = resource({ loader: () => this.eventsService.listAllPublic() });
 
-  private readonly filtered = computed(() => {
+  protected readonly filtered = computed(() => {
     const filter = this.filter();
     const all = this.events.value() ?? [];
     return filter === 'alle' ? all : all.filter((e) => e.category === filter);
   });
-  protected readonly upcoming = computed(() => this.filtered().filter((e) => isUpcoming(e)));
-  protected readonly past = computed(() => this.filtered().filter((e) => !isUpcoming(e)));
 
   constructor() {
     inject(SeoService).set({

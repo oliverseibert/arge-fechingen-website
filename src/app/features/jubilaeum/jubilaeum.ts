@@ -1,16 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject, resource } from '@angular/core';
 import { EventsService } from '../../data/events.service';
 import { SeoService } from '../../core/seo.service';
-import { EventMonthList } from '../../shared/event-month-list';
-import { Icon } from '../../shared/icon';
+import { EventOverview } from '../../shared/event-overview';
 import { PageHeader } from '../../shared/page-header';
 import { Todo } from '../../shared/todo';
 
 @Component({
   selector: 'app-jubilaeum',
-  imports: [PageHeader, Icon, Todo, EventMonthList],
+  imports: [PageHeader, Todo, EventOverview],
   templateUrl: './jubilaeum.html',
-  styleUrl: './jubilaeum.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Jubilaeum {

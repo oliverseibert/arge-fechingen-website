@@ -15,15 +15,11 @@
     <p class="alert alert-error" role="alert">
       Die Termine konnten nicht geladen werden. Bitte versuchen Sie es später erneut.
     </p>
-  } @else if (!events.value()?.length) {
-    <div class="card empty">
-      <span class="icon-tile"><app-icon name="calendar" /></span>
-      <div>
-        <h2>Die Termine folgen in Kürze</h2>
-        <p class="muted">Sobald die Veranstaltungen feststehen, finden Sie sie hier.</p>
-      </div>
-    </div>
   } @else {
-    <app-event-month-list [events]="events.value() ?? []" />
+    <app-event-overview
+      [events]="events.value() ?? []"
+      emptyTitle="Die Termine folgen in Kürze"
+      emptyText="Sobald die Veranstaltungen feststehen, finden Sie sie hier."
+    />
   }
 </div>
