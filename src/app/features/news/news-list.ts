@@ -7,12 +7,11 @@ import { formatDate } from '../../shared/format';
 import { CrestMark } from '../../shared/crest-mark';
 import { Icon } from '../../shared/icon';
 import { PageHeader } from '../../shared/page-header';
-import { UpcomingEvents } from '../../shared/upcoming-events';
 import { NewsletterForm } from '../newsletter/newsletter-form';
 
 @Component({
   selector: 'app-news-list',
-  imports: [RouterLink, NewsletterForm, PageHeader, Icon, CrestMark, UpcomingEvents],
+  imports: [RouterLink, NewsletterForm, PageHeader, Icon, CrestMark],
   templateUrl: './news-list.html',
   styleUrl: './news-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
