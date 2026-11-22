@@ -5,8 +5,8 @@ import { Icon } from '../../shared/icon';
 import { PageHeader } from '../../shared/page-header';
 import { Todo } from '../../shared/todo';
 import {
-  formatDate,
   formatDay,
+  formatEventEnd,
   formatShortWeekday,
   formatTime,
   formatWeekday,
@@ -25,6 +25,7 @@ export class Jubilaeum {
   protected readonly formatTime = formatTime;
   protected readonly formatDay = formatDay;
   protected readonly formatShortWeekday = formatShortWeekday;
+  protected readonly endLabel = formatEventEnd;
 
   protected readonly events = resource({
     loader: () => this.eventsService.listByCategory('jubilaeum_2027'),
@@ -38,11 +39,5 @@ export class Jubilaeum {
       description:
         '1250 Jahre Fechingen: Alle Termine und Veranstaltungen zum Jubiläum 2027 – 777 wurde Fechingen erstmals urkundlich erwähnt.',
     });
-  }
-
-  /** Ende: nur Uhrzeit am selben Tag, sonst mit Datum */
-  protected endLabel(start: string, end: string): string {
-    const time = `${formatTime(end)} Uhr`;
-    return formatDate(start) === formatDate(end) ? time : `${formatWeekday(end)}, ${time}`;
   }
 }

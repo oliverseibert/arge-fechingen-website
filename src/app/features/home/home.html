@@ -46,6 +46,20 @@
   </ul>
 </section>
 
+<section class="container upcoming" aria-labelledby="upcoming-title">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Vormerken</span>
+      <h2 id="upcoming-title">Nächste <em class="accent">Termine</em></h2>
+    </div>
+    <a routerLink="/neues" class="btn btn-secondary">
+      Alle Neuigkeiten
+      <app-icon name="arrow-right" />
+    </a>
+  </div>
+  <app-upcoming-events [limit]="3" [compact]="true" />
+</section>
+
 <section class="container jubilee-wrap" aria-labelledby="jubilee-title">
   <div class="jubilee">
     <app-crest-mark class="jubilee-mark" />

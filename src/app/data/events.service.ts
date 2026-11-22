@@ -51,6 +51,25 @@ export class EventsService {
   private readonly supabase = inject(SupabaseService);
   private readonly ssrData = inject(SsrData);
 
+  /** Kommende und laufende Termine aller Kategorien, chronologisch. */
+  listUpcoming(limit: number): Promise<EventItem[]> {
+    return this.ssrData.load(`events:upcoming:${limit}`, async () => {
+      const client = this.supabase.client;
+      if (!client) return [];
+      const now = new Date();
+      // Termine ohne Ende bleiben am selben Tag noch einige Stunden sichtbar
+      const startedCutoff = new Date(now.getTime() - 6 * 60 * 60 * 1000).toISOString();
+      const { data, error } = await client
+        .from('events')
+        .select('*')
+        .or(`starts_at.gte.${startedCutoff},ends_at.gte.${now.toISOString()}`)
+        .order('starts_at', { ascending: true })
+        .limit(limit);
+      if (error) throw error;
+      return data;
+    });
+  }
+
   listByCategory(category: EventCategory): Promise<EventItem[]> {
     return this.ssrData.load(`events:${category}`, async () => {
       const client = this.supabase.client;

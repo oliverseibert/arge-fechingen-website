@@ -3,13 +3,8 @@
   gap: var(--space-5);
 
   @media (min-width: 64rem) {
-    grid-template-columns: minmax(0, 1fr) 21rem;
+    grid-template-columns: minmax(0, 1fr) 22rem;
     align-items: start;
-
-    aside {
-      position: sticky;
-      top: calc(var(--header-height) + var(--space-4));
-    }
   }
 }
 
@@ -136,6 +131,20 @@ h2 {
 
 .news-item:hover .more app-icon {
   transform: translateX(3px);
+}
+
+.sidebar {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.upcoming {
+  gap: var(--space-2);
+
+  h2 {
+    font-size: 1.35rem;
+    margin: var(--space-2) 0 var(--space-2);
+  }
 }
 
 .newsletter {

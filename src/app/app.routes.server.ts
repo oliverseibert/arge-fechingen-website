@@ -6,6 +6,8 @@ const DYNAMIC_HEADERS = {
 };
 
 export const serverRoutes: ServerRoute[] = [
+  // Startseite zeigt die nächsten Termine
+  { path: '', renderMode: RenderMode.Server, headers: DYNAMIC_HEADERS },
   { path: 'neues', renderMode: RenderMode.Server, headers: DYNAMIC_HEADERS },
   { path: 'neues/:slug', renderMode: RenderMode.Server, headers: DYNAMIC_HEADERS },
   { path: 'jubilaeum-2027', renderMode: RenderMode.Server, headers: DYNAMIC_HEADERS },
@@ -14,15 +16,8 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'admin', renderMode: RenderMode.Client },
   { path: 'admin/**', renderMode: RenderMode.Client },
   // Statische Seiten: beim Build vorgerendert
-  ...[
-    '',
-    'die-arge',
-    'vorstand',
-    'fechingen',
-    'vereine',
-    'kontakt',
-    'impressum',
-    'datenschutz',
-  ].map((path): ServerRoute => ({ path, renderMode: RenderMode.Prerender })),
+  ...['die-arge', 'vorstand', 'fechingen', 'vereine', 'kontakt', 'impressum', 'datenschutz'].map(
+    (path): ServerRoute => ({ path, renderMode: RenderMode.Prerender }),
+  ),
   { path: '**', renderMode: RenderMode.Server, status: 404 },
 ];

@@ -68,3 +68,14 @@ const shortWeekdayFormat = new Intl.DateTimeFormat('de-DE', {
 export const formatDay = (iso: string): string => dayFormat.format(new Date(iso));
 /** Kurzer Wochentag, z. B. „Fr.“ */
 export const formatShortWeekday = (iso: string): string => shortWeekdayFormat.format(new Date(iso));
+
+const shortMonthFormat = new Intl.DateTimeFormat('de-DE', { timeZone: TIME_ZONE, month: 'short' });
+
+/** Kurzer Monat, z. B. „Dez.“ */
+export const formatShortMonth = (iso: string): string => shortMonthFormat.format(new Date(iso));
+
+/** Ende eines Termins: nur Uhrzeit am selben Tag, sonst mit Datum */
+export function formatEventEnd(start: string, end: string): string {
+  const time = `${formatTime(end)} Uhr`;
+  return formatDate(start) === formatDate(end) ? time : `${formatWeekday(end)}, ${time}`;
+}
