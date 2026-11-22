@@ -1,0 +1,62 @@
+<app-page-header
+  crumbLabel="Termine"
+  title="Alle"
+  accent="Termine"
+  intro="Veranstaltungen in Fechingen und zum Jubiläum 2027 – nach Monaten sortiert."
+/>
+
+<div class="container section">
+  <div class="filters" role="group" aria-label="Termine nach Kategorie filtern">
+    @for (f of filters; track f.value) {
+      <button
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="filter() === f.value"
+        (click)="filter.set(f.value)"
+      >
+        {{ f.label }}
+      </button>
+    }
+  </div>
+
+  @if (events.isLoading()) {
+    <p aria-live="polite">Termine werden geladen …</p>
+  } @else if (events.error()) {
+    <p class="alert alert-error" role="alert">
+      Die Termine konnten nicht geladen werden. Bitte versuchen Sie es später erneut.
+    </p>
+  } @else {
+    @if (upcoming().length === 0) {
+      <div class="card empty">
+        <span class="icon-tile"><app-icon name="calendar" /></span>
+        <div>
+          <h2>Derzeit stehen keine Termine an</h2>
+          <p class="muted">Neue Termine finden Sie hier, sobald sie feststehen.</p>
+        </div>
+      </div>
+    } @else {
+      <app-event-month-list [events]="upcoming()" [showCategory]="true" />
+    }
+
+    @if (past().length > 0) {
+      <section class="past" aria-labelledby="past-title">
+        <h2 id="past-title" class="visually-hidden">Vergangene Termine</h2>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          [attr.aria-expanded]="showPast()"
+          aria-controls="past-list"
+          (click)="showPast.set(!showPast())"
+        >
+          {{ showPast() ? 'Vergangene Termine ausblenden' : 'Vergangene Termine anzeigen' }}
+          ({{ past().length }})
+        </button>
+        @if (showPast()) {
+          <div id="past-list">
+            <app-event-month-list [events]="past()" [showCategory]="true" idPrefix="vergangen-" />
+          </div>
+        }
+      </section>
+    }
+  }
+</div>

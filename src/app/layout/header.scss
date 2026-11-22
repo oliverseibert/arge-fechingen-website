@@ -19,7 +19,7 @@
 .nav-desktop {
   display: none;
 
-  @media (min-width: 70rem) {
+  @media (min-width: 75rem) {
     display: block;
   }
 
@@ -72,7 +72,7 @@
     height: 1.35rem;
   }
 
-  @media (min-width: 70rem) {
+  @media (min-width: 75rem) {
     display: none;
   }
 }
@@ -155,7 +155,7 @@
     }
   }
 
-  @media (min-width: 70rem) {
+  @media (min-width: 75rem) {
     display: none;
   }
 }

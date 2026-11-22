@@ -13,6 +13,12 @@ export const EVENT_CATEGORIES: { value: EventCategory; label: string }[] = [
 
 export const TIME_ZONE = 'Europe/Berlin';
 
+/** Läuft noch oder kommt noch; Termine ohne Ende gelten am selben Tag einige Stunden als laufend. */
+export function isUpcoming(event: EventItem, now = new Date()): boolean {
+  if (event.ends_at) return new Date(event.ends_at) >= now;
+  return new Date(event.starts_at).getTime() >= now.getTime() - 6 * 60 * 60 * 1000;
+}
+
 export interface EventMonthGroup {
   key: string;
   label: string;
@@ -65,6 +71,20 @@ export class EventsService {
         .or(`starts_at.gte.${startedCutoff},ends_at.gte.${now.toISOString()}`)
         .order('starts_at', { ascending: true })
         .limit(limit);
+      if (error) throw error;
+      return data;
+    });
+  }
+
+  /** Alle Termine aller Kategorien, chronologisch (Seite „Termine“). */
+  listAllPublic(): Promise<EventItem[]> {
+    return this.ssrData.load('events:all', async () => {
+      const client = this.supabase.client;
+      if (!client) return [];
+      const { data, error } = await client
+        .from('events')
+        .select('*')
+        .order('starts_at', { ascending: true });
       if (error) throw error;
       return data;
     });

@@ -10,6 +10,10 @@ export const routes: Routes = [
     path: 'neues/:slug',
     loadComponent: () => import('./features/news/news-detail').then((m) => m.NewsDetail),
   },
+  {
+    path: 'termine',
+    loadComponent: () => import('./features/termine/termine').then((m) => m.Termine),
+  },
   { path: 'die-arge', loadComponent: () => import('./features/arge/arge').then((m) => m.Arge) },
   {
     path: 'vorstand',

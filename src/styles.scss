@@ -581,7 +581,7 @@ table.table {
 body.nav-open {
   overflow: hidden;
 
-  @media (min-width: 70rem) {
+  @media (min-width: 75rem) {
     overflow: auto;
   }
 }

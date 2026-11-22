@@ -14,6 +14,7 @@ import { Brand } from './brand';
 
 export const MAIN_NAV = [
   { path: '/neues', label: 'Neues' },
+  { path: '/termine', label: 'Termine' },
   { path: '/die-arge', label: 'Die ARGE' },
   { path: '/vorstand', label: 'Der Vorstand' },
   { path: '/fechingen', label: 'Fechingen' },

@@ -11,6 +11,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'neues', renderMode: RenderMode.Server, headers: DYNAMIC_HEADERS },
   { path: 'neues/:slug', renderMode: RenderMode.Server, headers: DYNAMIC_HEADERS },
   { path: 'jubilaeum-2027', renderMode: RenderMode.Server, headers: DYNAMIC_HEADERS },
+  { path: 'termine', renderMode: RenderMode.Server, headers: DYNAMIC_HEADERS },
   // Tokens/Login: nur clientseitig
   { path: 'newsletter/**', renderMode: RenderMode.Client },
   { path: 'admin', renderMode: RenderMode.Client },
