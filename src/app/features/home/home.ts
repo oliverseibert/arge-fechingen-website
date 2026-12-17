@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { SeoService } from '../../core/seo.service';
 import { CrestMark } from '../../shared/crest-mark';
 import { Icon, IconName } from '../../shared/icon';
+import { FeaturedPoster } from '../../shared/featured-poster';
 import { UpcomingEvents } from '../../shared/upcoming-events';
 
 interface QuickLink {
@@ -14,7 +15,7 @@ interface QuickLink {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, CrestMark, Icon, UpcomingEvents],
+  imports: [RouterLink, CrestMark, Icon, UpcomingEvents, FeaturedPoster],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -42,13 +43,13 @@ export class Home {
     {
       path: '/vereine',
       title: 'Vereine',
-      text: 'Vereine, Trainings und Proben in Fechingen.',
+      text: 'Die 16 Mitgliedsvereine der ARGE.',
       icon: 'users',
     },
     {
       path: '/die-arge',
       title: 'Die ARGE',
-      text: 'Geschichte und Chronik der ARGE.',
+      text: 'Wer wir sind und was wir tun.',
       icon: 'landmark',
     },
     {

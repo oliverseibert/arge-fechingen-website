@@ -9,13 +9,14 @@ import {
 import { EVENT_CATEGORIES, EventCategory, EventsService } from '../../data/events.service';
 import { SeoService } from '../../core/seo.service';
 import { EventOverview } from '../../shared/event-overview';
+import { FeaturedPoster } from '../../shared/featured-poster';
 import { PageHeader } from '../../shared/page-header';
 
 type Filter = EventCategory | 'alle';
 
 @Component({
   selector: 'app-termine',
-  imports: [PageHeader, EventOverview],
+  imports: [PageHeader, EventOverview, FeaturedPoster],
   templateUrl: './termine.html',
   styleUrl: './termine.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

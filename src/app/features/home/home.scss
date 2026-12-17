@@ -186,3 +186,11 @@ h3 {
     color: var(--color-navy);
   }
 }
+
+.poster-wrap {
+  padding-top: var(--space-5);
+}
+
+.poster-wrap:has(app-featured-poster:empty) {
+  display: none;
+}

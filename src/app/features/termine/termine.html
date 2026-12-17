@@ -6,6 +6,8 @@
 />
 
 <div class="container section">
+  <app-featured-poster class="poster" [compact]="true" />
+
   <div class="filters" role="group" aria-label="Termine nach Kategorie filtern">
     @for (f of filters; track f.value) {
       <button
