@@ -1,28 +1,27 @@
 <section class="hero" aria-labelledby="hero-title">
-  <app-crest-mark class="watermark" />
-  <div class="container hero-grid">
-    <div class="hero-text fade-up">
-      <h1 id="hero-title">ARGE <em class="accent">Fechingen</em></h1>
-      <p class="lead">
-        Die Arbeitsgemeinschaft Fechinger Ortsvereine e.&nbsp;V. – Neuigkeiten, Termine und
-        Informationen rund um Fechingen.
-      </p>
-      <div class="actions hero-actions">
-        <a routerLink="/neues" class="btn btn-lg">Neuigkeiten lesen</a>
-        <a routerLink="/jubilaeum-2027" class="btn btn-lg btn-secondary">
-          Jubiläum 2027
-          <app-icon name="arrow-right" />
-        </a>
-      </div>
-    </div>
-    <div class="hero-logo fade-up">
+  <div class="container hero-inner">
+    <!-- Das Logo ist die Überschrift; der Text bleibt für Suchmaschinen und Screenreader -->
+    <h1 id="hero-title" class="fade-up">
+      <span class="visually-hidden">ARGE Fechingen</span>
       <img
+        class="hero-logo"
         src="/assets/logo/arge-fechingen-logo.webp"
-        alt="Logo der ARGE Fechingen: Fechinger Wappen mit Krone, Schriftzug „ARGE Fechingen“, Kirche mit Turm und blaue Welle"
+        alt=""
         width="1201"
         height="780"
         fetchpriority="high"
       />
+    </h1>
+    <p class="lead fade-up">
+      Die Arbeitsgemeinschaft Fechinger Ortsvereine e.&nbsp;V. – Neuigkeiten, Termine und
+      Informationen rund um Fechingen.
+    </p>
+    <div class="actions hero-actions fade-up">
+      <a routerLink="/neues" class="btn btn-lg">Neuigkeiten lesen</a>
+      <a routerLink="/jubilaeum-2027" class="btn btn-lg btn-secondary">
+        Jubiläum 2027
+        <app-icon name="arrow-right" />
+      </a>
     </div>
   </div>
 </section>
