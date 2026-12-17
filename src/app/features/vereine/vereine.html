@@ -7,10 +7,10 @@
 
 <div class="container section">
   <ul class="clubs">
-    @for (verein of vereine; track verein) {
+    @for (verein of vereine; track verein.name) {
       <li class="card club">
-        <span class="icon-tile"><app-icon name="users" /></span>
-        <span class="name">{{ verein }}</span>
+        <span class="icon-tile"><app-icon [name]="verein.icon" /></span>
+        <span class="name">{{ verein.name }}</span>
       </li>
     }
   </ul>

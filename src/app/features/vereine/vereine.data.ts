@@ -1,19 +1,27 @@
+import { IconName } from '../../shared/icon';
+
+export interface Mitgliedsverein {
+  name: string;
+  /** Symbol passend zum Verein; Flagge, wenn nichts Eindeutiges passt */
+  icon: IconName;
+}
+
 // Mitgliedsvereine der ARGE Fechingen (Stand 2026, Liste von Jens Ammer)
-export const MITGLIEDSVEREINE: string[] = [
-  'Brückenbauverein Fechingen',
-  'Don-Bosco-Schulverein',
-  'Ev. Kirchengemeinde Saarbrücken-Halberg',
-  'Fechinger Musikanten',
-  'Förderverein Fechinger Bad',
-  'Frauenchor Bel Canto',
-  'Freiwillige Feuerwehr Fechingen',
-  'Fußballverein Fechingen',
-  'Heimatgeschichtlicher Arbeitskreis',
-  'Kath. Pfarrei St. Martin Saarbrücken-Halberg',
-  'Kulturvereinigung Fechingen',
-  'NABU Fechingen-Kleinblittersdorf',
-  'Netzwerk Gute Nachbarschaft',
-  'Obst- und Gartenbauverein Fechingen',
-  'Schützenverein Fechingen',
-  'Turnverein Fechingen',
+export const MITGLIEDSVEREINE: Mitgliedsverein[] = [
+  { name: 'Brückenbauverein Fechingen', icon: 'flag' },
+  { name: 'Don-Bosco-Schulverein', icon: 'graduation-cap' },
+  { name: 'Ev. Kirchengemeinde Saarbrücken-Halberg', icon: 'church' },
+  { name: 'Fechinger Musikanten', icon: 'music' },
+  { name: 'Förderverein Fechinger Bad', icon: 'waves' },
+  { name: 'Frauenchor Bel Canto', icon: 'mic' },
+  { name: 'Freiwillige Feuerwehr Fechingen', icon: 'flame' },
+  { name: 'Fußballverein Fechingen', icon: 'trophy' },
+  { name: 'Heimatgeschichtlicher Arbeitskreis', icon: 'book-open' },
+  { name: 'Kath. Pfarrei St. Martin Saarbrücken-Halberg', icon: 'church' },
+  { name: 'Kulturvereinigung Fechingen', icon: 'landmark' },
+  { name: 'NABU Fechingen-Kleinblittersdorf', icon: 'leaf' },
+  { name: 'Netzwerk Gute Nachbarschaft', icon: 'heart' },
+  { name: 'Obst- und Gartenbauverein Fechingen', icon: 'apple' },
+  { name: 'Schützenverein Fechingen', icon: 'target' },
+  { name: 'Turnverein Fechingen', icon: 'activity' },
 ];
