@@ -31,10 +31,7 @@ export const routes: Routes = [
     path: 'jubilaeum-2027',
     loadComponent: () => import('./features/jubilaeum/jubilaeum').then((m) => m.Jubilaeum),
   },
-  {
-    path: 'kontakt',
-    loadComponent: () => import('./features/kontakt/kontakt').then((m) => m.Kontakt),
-  },
+
   {
     path: 'impressum',
     loadComponent: () => import('./features/legal/impressum').then((m) => m.Impressum),

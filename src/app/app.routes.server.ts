@@ -17,7 +17,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'admin', renderMode: RenderMode.Client },
   { path: 'admin/**', renderMode: RenderMode.Client },
   // Statische Seiten: beim Build vorgerendert
-  ...['die-arge', 'vorstand', 'ev-kirche', 'vereine', 'kontakt', 'impressum', 'datenschutz'].map(
+  ...['die-arge', 'vorstand', 'ev-kirche', 'vereine', 'impressum', 'datenschutz'].map(
     (path): ServerRoute => ({ path, renderMode: RenderMode.Prerender }),
   ),
   { path: '**', renderMode: RenderMode.Server, status: 404 },

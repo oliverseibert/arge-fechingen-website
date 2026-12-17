@@ -134,7 +134,7 @@ Im Supabase-Dashboard unter **Authentication**:
 
 Definiert in `src/app/app.routes.server.ts`:
 
-- **Prerender (beim Build):** `/die-arge`, `/vorstand`, `/ev-kirche`, `/vereine`, `/kontakt`, `/impressum`, `/datenschutz`
+- **Prerender (beim Build):** `/die-arge`, `/vorstand`, `/ev-kirche`, `/vereine`, `/impressum`, `/datenschutz`
 - **SSR pro Anfrage** mit `s-maxage=60, stale-while-revalidate=600`: `/`, `/neues`, `/neues/:slug`, `/termine`, `/jubilaeum-2027` – neue Beiträge und Termine erscheinen also ohne neues Deployment nach spätestens etwa einer Minute. Daten gehen per `TransferState` an den Browser, damit nach der Hydration nicht doppelt geladen wird.
 - **Nur Client:** `/admin/**`, `/newsletter/**`
 - Unbekannte Pfade und nicht gefundene Beiträge liefern HTTP 404.
