@@ -57,6 +57,11 @@ export const adminRoutes: Routes = [
         loadComponent: () => import('./newsletter/subscribers').then((m) => m.Subscribers),
       },
       {
+        path: 'einstellungen',
+        canActivate: [roleGuard('admin')],
+        loadComponent: () => import('./settings/settings').then((m) => m.Settings),
+      },
+      {
         path: 'benutzer',
         canActivate: [roleGuard('admin')],
         loadComponent: () => import('./users/users').then((m) => m.Users),

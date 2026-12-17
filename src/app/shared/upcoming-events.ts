@@ -6,8 +6,7 @@ import {
   formatEventEnd,
   formatShortMonth,
   formatShortWeekday,
-  formatTime,
-  formatWeekday,
+  formatEventStart,
 } from './format';
 import { Icon } from './icon';
 
@@ -43,15 +42,9 @@ import { Icon } from './icon';
                 <ul class="meta">
                   <li>
                     <app-icon name="clock" />
-                    <time [attr.datetime]="event.starts_at"
-                      >{{ formatWeekday(event.starts_at) }},
-                      {{ formatTime(event.starts_at) }} Uhr</time
-                    >
-                    @if (event.ends_at) {
-                      –
-                      <time [attr.datetime]="event.ends_at">{{
-                        formatEventEnd(event.starts_at, event.ends_at)
-                      }}</time>
+                    <time [attr.datetime]="event.starts_at">{{ formatEventStart(event) }}</time>
+                    @if (formatEventEnd(event); as end) {
+                      – <time [attr.datetime]="event.ends_at">{{ end }}</time>
                     }
                   </li>
                   @if (event.location) {
@@ -171,8 +164,7 @@ export class UpcomingEvents {
   protected readonly formatDay = formatDay;
   protected readonly formatShortWeekday = formatShortWeekday;
   protected readonly formatShortMonth = formatShortMonth;
-  protected readonly formatWeekday = formatWeekday;
-  protected readonly formatTime = formatTime;
+  protected readonly formatEventStart = formatEventStart;
   protected readonly formatEventEnd = formatEventEnd;
 
   protected isJubilee(event: EventItem): boolean {

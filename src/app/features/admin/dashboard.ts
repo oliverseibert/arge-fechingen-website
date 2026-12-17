@@ -15,7 +15,7 @@ import { AuthService } from '../../core/auth.service';
       </li>
       <li class="card card-interactive">
         <h2><a routerLink="/admin/termine" class="stretched-link">Termine verwalten</a></h2>
-        <p>Termine für das Jubiläum 2027 pflegen.</p>
+        <p>Termine für das Jubiläum 2027 und allgemeine Termine pflegen.</p>
       </li>
       @if (auth.isAdmin()) {
         <li class="card card-interactive">
@@ -25,6 +25,10 @@ import { AuthService } from '../../core/auth.service';
         <li class="card card-interactive">
           <h2><a routerLink="/admin/benutzer" class="stretched-link">Benutzer verwalten</a></h2>
           <p>Benutzer einladen, Rollen vergeben, deaktivieren.</p>
+        </li>
+        <li class="card card-interactive">
+          <h2><a routerLink="/admin/einstellungen" class="stretched-link">Einstellungen</a></h2>
+          <p>Newsletter-Anmeldung auf der Website ein- oder ausschalten.</p>
         </li>
       }
     </ul>

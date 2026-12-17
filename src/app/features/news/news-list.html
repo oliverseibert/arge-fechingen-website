@@ -5,8 +5,10 @@
   intro="Aktuelle Neuigkeiten der ARGE Fechingen."
 />
 
-<div class="container section layout">
-  <section aria-label="Beiträge">
+<div class="container section layout" [class.with-sidebar]="newsletterEnabled.value()">
+  <section aria-label="Beiträge" class="main">
+    <app-featured-poster [compact]="true" />
+
     @if (news.isLoading()) {
       <p aria-live="polite">Neuigkeiten werden geladen …</p>
     } @else if (news.error()) {
@@ -63,11 +65,14 @@
     }
   </section>
 
-  <aside class="sidebar">
-    <section class="card newsletter" aria-labelledby="newsletter-title">
-      <span class="icon-tile"><app-icon name="mail" /></span>
-      <h2 id="newsletter-title">Newsletter</h2>
-      <app-newsletter-form />
-    </section>
-  </aside>
+  <!-- Newsletter nur, wenn im Admin-Bereich eingeschaltet -->
+  @if (newsletterEnabled.value()) {
+    <aside class="sidebar">
+      <section class="card newsletter" aria-labelledby="newsletter-title">
+        <span class="icon-tile"><app-icon name="mail" /></span>
+        <h2 id="newsletter-title">Newsletter</h2>
+        <app-newsletter-form />
+      </section>
+    </aside>
+  }
 </div>

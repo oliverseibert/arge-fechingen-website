@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EVENT_CATEGORIES, EventItem, EventsService } from '../../../data/events.service';
-import { formatDateTime } from '../../../shared/format';
+import { formatDate, formatDateTime } from '../../../shared/format';
 
 @Component({
   selector: 'app-events-admin-list',
@@ -39,7 +39,11 @@ import { formatDateTime } from '../../../shared/format';
           <tbody>
             @for (event of events.value(); track event.id) {
               <tr>
-                <td>{{ formatDateTime(event.starts_at) }}</td>
+                <td>
+                  {{
+                    event.all_day ? formatDate(event.starts_at) : formatDateTime(event.starts_at)
+                  }}
+                </td>
                 <td>
                   <a [routerLink]="['/admin/termine', event.id]">{{ event.title }}</a>
                 </td>
@@ -81,6 +85,7 @@ import { formatDateTime } from '../../../shared/format';
 })
 export class EventsAdminList {
   private readonly eventsService = inject(EventsService);
+  protected readonly formatDate = formatDate;
   protected readonly formatDateTime = formatDateTime;
   protected readonly events = resource({ loader: () => this.eventsService.listAll() });
   protected readonly message = signal<{ text: string; error?: boolean } | null>(null);

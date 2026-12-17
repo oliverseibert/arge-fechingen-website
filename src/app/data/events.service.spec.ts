@@ -6,6 +6,7 @@ const event = (id: string, starts_at: string): EventItem => ({
   description: null,
   starts_at,
   ends_at: null,
+  all_day: false,
   location: null,
   category: 'jubilaeum_2027',
   created_at: '',

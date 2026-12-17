@@ -74,8 +74,24 @@ const shortMonthFormat = new Intl.DateTimeFormat('de-DE', { timeZone: TIME_ZONE,
 /** Kurzer Monat, z. B. „Dez.“ */
 export const formatShortMonth = (iso: string): string => shortMonthFormat.format(new Date(iso));
 
-/** Ende eines Termins: nur Uhrzeit am selben Tag, sonst mit Datum */
-export function formatEventEnd(start: string, end: string): string {
+interface EventTimes {
+  starts_at: string;
+  ends_at: string | null;
+  all_day: boolean;
+}
+
+/** Beginn eines Termins: Wochentag und Datum, bei festen Zeiten mit Uhrzeit */
+export function formatEventStart(event: EventTimes): string {
+  const day = formatWeekday(event.starts_at);
+  return event.all_day ? day : `${day}, ${formatTime(event.starts_at)} Uhr`;
+}
+
+/** Ende eines Termins: am selben Tag nur Uhrzeit, sonst mit Datum; null = kein Ende anzeigen */
+export function formatEventEnd(event: EventTimes): string | null {
+  const end = event.ends_at;
+  if (!end) return null;
+  const sameDay = formatDate(event.starts_at) === formatDate(end);
+  if (event.all_day) return sameDay ? null : formatWeekday(end);
   const time = `${formatTime(end)} Uhr`;
-  return formatDate(start) === formatDate(end) ? time : `${formatWeekday(end)}, ${time}`;
+  return sameDay ? time : `${formatWeekday(end)}, ${time}`;
 }

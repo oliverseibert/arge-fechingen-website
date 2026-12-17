@@ -19,6 +19,16 @@ Deno.serve(
     if (body.consent !== true) throw new HttpError(400, 'Einwilligung fehlt');
 
     const db = adminClient();
+
+    // Im Admin-Bereich ausgeschaltet → keine neuen Anmeldungen
+    const { data: settings, error: settingsError } = await db
+      .from('site_settings')
+      .select('newsletter_enabled')
+      .maybeSingle();
+    if (settingsError) throw settingsError;
+    if (!settings?.newsletter_enabled)
+      throw new HttpError(403, 'Die Newsletter-Anmeldung ist derzeit nicht möglich');
+
     const { data: existing, error: selectError } = await db
       .from('newsletter_subscribers')
       .select('id, status, consent_at')

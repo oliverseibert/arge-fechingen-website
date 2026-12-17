@@ -52,6 +52,14 @@ import { SeoService } from '../../core/seo.service';
                   >Benutzer</a
                 >
               </li>
+              <li>
+                <a
+                  routerLink="/admin/einstellungen"
+                  routerLinkActive="active"
+                  ariaCurrentWhenActive="page"
+                  >Einstellungen</a
+                >
+              </li>
             }
           </ul>
         </nav>

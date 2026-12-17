@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       events: {
         Row: {
+          all_day: boolean
           category: Database["public"]["Enums"]["event_category"]
           created_at: string
           description: string | null
@@ -27,6 +28,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          all_day?: boolean
           category?: Database["public"]["Enums"]["event_category"]
           created_at?: string
           description?: string | null
@@ -38,6 +40,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          all_day?: boolean
           category?: Database["public"]["Enums"]["event_category"]
           created_at?: string
           description?: string | null
@@ -160,6 +163,24 @@ export type Database = {
           id?: string
           name?: string | null
           role?: Database["public"]["Enums"]["app_role"]
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          id: boolean
+          newsletter_enabled: boolean
+          updated_at: string
+        }
+        Insert: {
+          id?: boolean
+          newsletter_enabled?: boolean
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          newsletter_enabled?: boolean
+          updated_at?: string
         }
         Relationships: []
       }

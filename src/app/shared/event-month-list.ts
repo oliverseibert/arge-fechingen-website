@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EventItem, groupEventsByMonth } from '../data/events.service';
-import { formatDay, formatEventEnd, formatShortWeekday, formatTime, formatWeekday } from './format';
+import { formatDay, formatEventEnd, formatEventStart, formatShortWeekday } from './format';
 import { Icon } from './icon';
 
 /** Termine nach Monaten gruppiert, mit Datums-Kachel (Termine, Jubiläum). */
@@ -29,15 +29,9 @@ import { Icon } from './icon';
                 <ul class="meta">
                   <li>
                     <app-icon name="clock" />
-                    <time [attr.datetime]="event.starts_at"
-                      >{{ formatWeekday(event.starts_at) }},
-                      {{ formatTime(event.starts_at) }} Uhr</time
-                    >
-                    @if (event.ends_at) {
-                      –
-                      <time [attr.datetime]="event.ends_at">{{
-                        formatEventEnd(event.starts_at, event.ends_at)
-                      }}</time>
+                    <time [attr.datetime]="event.starts_at">{{ formatEventStart(event) }}</time>
+                    @if (formatEventEnd(event); as end) {
+                      – <time [attr.datetime]="event.ends_at">{{ end }}</time>
                     }
                   </li>
                   @if (event.location) {
@@ -147,7 +141,6 @@ export class EventMonthList {
 
   protected readonly formatDay = formatDay;
   protected readonly formatShortWeekday = formatShortWeekday;
-  protected readonly formatWeekday = formatWeekday;
-  protected readonly formatTime = formatTime;
+  protected readonly formatEventStart = formatEventStart;
   protected readonly formatEventEnd = formatEventEnd;
 }
