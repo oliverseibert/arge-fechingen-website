@@ -12,7 +12,8 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-block: var(--space-5) var(--space-6);
+  // Oben und unten gleich viel Luft
+  padding-block: var(--space-5);
 
   // Desktop: Text links, Logo rechts
   @media (min-width: 64rem) {
