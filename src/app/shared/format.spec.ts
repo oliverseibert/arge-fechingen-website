@@ -25,13 +25,13 @@ describe('Terminzeiten', () => {
   };
 
   it('zeigt Uhrzeiten bei festen Zeiten', () => {
-    expect(formatEventStart(event)).toBe('Samstag, 3. Juli, 10:00 Uhr');
+    expect(formatEventStart(event)).toBe('3. Juli 10:00 Uhr');
     expect(formatEventEnd(event)).toBe('17:00 Uhr');
   });
 
   it('zeigt bei ganztägigen Terminen nur Tage', () => {
-    expect(formatEventStart(allDay)).toBe('Samstag, 3. Juli');
-    expect(formatEventEnd(allDay)).toBe('Sonntag, 4. Juli');
+    expect(formatEventStart(allDay)).toBe('3. Juli');
+    expect(formatEventEnd(allDay)).toBe('4. Juli');
     expect(formatEventEnd({ ...allDay, ends_at: '2027-07-03T21:59:00Z' })).toBeNull();
   });
 });

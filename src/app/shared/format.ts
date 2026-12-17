@@ -6,9 +6,8 @@ const dateFormat = new Intl.DateTimeFormat('de-DE', {
   month: 'long',
   year: 'numeric',
 });
-const weekdayFormat = new Intl.DateTimeFormat('de-DE', {
+const dayMonthFormat = new Intl.DateTimeFormat('de-DE', {
   timeZone: TIME_ZONE,
-  weekday: 'long',
   day: 'numeric',
   month: 'long',
 });
@@ -25,7 +24,8 @@ const dateTimeFormat = new Intl.DateTimeFormat('de-DE', {
 
 export const formatDate = (iso: string | null | undefined): string =>
   iso ? dateFormat.format(new Date(iso)) : '';
-export const formatWeekday = (iso: string): string => weekdayFormat.format(new Date(iso));
+/** Tag und Monat, z. B. „24. Januar“ */
+export const formatDayMonth = (iso: string): string => dayMonthFormat.format(new Date(iso));
 export const formatTime = (iso: string): string => timeFormat.format(new Date(iso));
 export const formatDateTime = (iso: string | null | undefined): string =>
   iso ? dateTimeFormat.format(new Date(iso)) : '–';
@@ -80,10 +80,10 @@ interface EventTimes {
   all_day: boolean;
 }
 
-/** Beginn eines Termins: Wochentag und Datum, bei festen Zeiten mit Uhrzeit */
+/** Beginn eines Termins, z. B. „24. Januar 18:00 Uhr“; ganztägig nur „24. Januar“ */
 export function formatEventStart(event: EventTimes): string {
-  const day = formatWeekday(event.starts_at);
-  return event.all_day ? day : `${day}, ${formatTime(event.starts_at)} Uhr`;
+  const day = formatDayMonth(event.starts_at);
+  return event.all_day ? day : `${day} ${formatTime(event.starts_at)} Uhr`;
 }
 
 /** Ende eines Termins: am selben Tag nur Uhrzeit, sonst mit Datum; null = kein Ende anzeigen */
@@ -91,7 +91,7 @@ export function formatEventEnd(event: EventTimes): string | null {
   const end = event.ends_at;
   if (!end) return null;
   const sameDay = formatDate(event.starts_at) === formatDate(end);
-  if (event.all_day) return sameDay ? null : formatWeekday(end);
+  if (event.all_day) return sameDay ? null : formatDayMonth(end);
   const time = `${formatTime(end)} Uhr`;
-  return sameDay ? time : `${formatWeekday(end)}, ${time}`;
+  return sameDay ? time : `${formatDayMonth(end)} ${time}`;
 }
