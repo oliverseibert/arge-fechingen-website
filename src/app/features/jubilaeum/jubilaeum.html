@@ -3,23 +3,73 @@
   eyebrow="Jubiläum 2027"
   title="1250 Jahre"
   accent="Fechingen"
-  intro="Im Jahr 777 wurde Fechingen zum ersten Mal urkundlich erwähnt – 2027 feiert das Dorf sein 1250-jähriges Bestehen. Hier finden Sie alle Termine, nach Monaten sortiert."
+  intro="Fechingen wird 1250 Jahre alt und feiert daher 2027 ein Jubiläumsjahr. Zum ersten Mal urkundlich erwähnt wurde Fechingen im Testament von Abt Fulrad im Jahr 777."
 />
 
 <div class="container section">
-  <app-todo>Einleitungstext und Programm zum Jubiläum ergänzen</app-todo>
+  <section class="intro-grid" aria-labelledby="feste">
+    <div class="prose">
+      <span class="eyebrow">Viele Feste statt eines großen</span>
+      <h2 id="feste" class="section-title">Ein ganzes Jahr wird gefeiert</h2>
+      <p>
+        Die Arbeitsgemeinschaft Fechinger Ortsvereine (ARGE Fechingen) hat entschieden, dass nicht
+        in Form eines großen Festes, sondern in Form von vielen Festen, die über das ganze Jahr
+        verteilt sind, gefeiert werden soll.
+      </p>
+      <p>
+        Die zentrale Feier ist der
+        <strong>Festakt am 6. März 2027 in der Festhalle Fechingen</strong>, bei dem auch die
+        Ministerpräsidentin des Saarlandes sprechen wird. Dieser Termin wurde sehr bewusst gewählt,
+        denn am 1. März 2027 würde die bekannteste Fechingerin, Katharina Margaretha Kest, ihren
+        270. Geburtstag feiern.
+      </p>
+      <p>
+        Katharina Margaretha war einst ein einfaches Bauernmädchen, welches in Fechingen als
+        „Gänsegretel“ bekannt war. Einer Legende nach ging Katharina Margaretha zum
+        Konfirmanden-Unterricht nach Bischmisheim. Auf dem Weg dorthin beschützte sie einige Gänse,
+        die von Mitkonfirmanden geärgert wurden, und trug fortan den Namen „Gänsegretel“. Später
+        lernte sie den Fürsten Ludwig von Nassau-Saarbrücken kennen und stieg schließlich selbst zur
+        Fürstin von Nassau-Saarbrücken, zur Reichsgräfin von Ottweiler und Herzogin von Dillingen
+        auf.
+      </p>
+      <p>Im Jubiläumsjahr 2027 wird daher auch das „Gänsegretel von Fechingen“ im Fokus stehen.</p>
+    </div>
 
-  @if (events.isLoading()) {
-    <p aria-live="polite">Termine werden geladen …</p>
-  } @else if (events.error()) {
-    <p class="alert alert-error" role="alert">
-      Die Termine konnten nicht geladen werden. Bitte versuchen Sie es später erneut.
+    <figure class="portrait">
+      <img
+        src="/assets/bilder/gaensegretel-portraet.webp"
+        alt="Gezeichnetes Porträt von Katharina Margaretha Kest im ovalen Rahmen: eine junge Frau mit hochgesteckter, gepuderter Frisur und Blumen im Haar."
+        width="537"
+        height="600"
+        loading="lazy"
+      />
+      <figcaption>
+        Porträt der Fürstin von Nassau-Saarbrücken („Gänsegretel“)
+        <span class="credit">Foto: Jens Ammer</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="program" aria-labelledby="programm">
+    <span class="eyebrow">Programm</span>
+    <h2 id="programm" class="section-title">Termine im Jubiläumsjahr 2027</h2>
+    <p class="lead">
+      Im Jubiläumsjahr 2027 finden folgende Veranstaltungen der ARGE, der Mitgliedsvereine der ARGE
+      und anderer Ortsvereine statt.
     </p>
-  } @else {
-    <app-event-overview
-      [events]="events.value() ?? []"
-      emptyTitle="Die Termine folgen in Kürze"
-      emptyText="Sobald die Veranstaltungen feststehen, finden Sie sie hier."
-    />
-  }
+
+    @if (events.isLoading()) {
+      <p aria-live="polite">Termine werden geladen …</p>
+    } @else if (events.error()) {
+      <p class="alert alert-error" role="alert">
+        Die Termine konnten nicht geladen werden. Bitte versuchen Sie es später erneut.
+      </p>
+    } @else {
+      <app-event-overview
+        [events]="events.value() ?? []"
+        emptyTitle="Die Termine folgen in Kürze"
+        emptyText="Sobald die Veranstaltungen feststehen, finden Sie sie hier."
+      />
+    }
+  </section>
 </div>

@@ -2,54 +2,33 @@
   crumbLabel="Der Vorstand"
   title="Der"
   accent="Vorstand"
-  intro="Der Vorstand der ARGE Fechingen stellt sich vor."
+  intro="Der Vorstand der ARGE Fechingen."
 />
 
 <div class="container section">
-  <app-todo
-    >Inhalte zum Vorstand folgen (Fotos, Namen, Funktionen und Texte in vorstand.data.ts
-    eintragen)</app-todo
-  >
-
   <figure class="group">
-    @if (gruppenbild.src) {
-      <img [src]="gruppenbild.src" [alt]="gruppenbild.alt" width="1200" height="800" />
-    } @else {
-      <div
-        class="photo-placeholder group-placeholder"
-        role="img"
-        [attr.aria-label]="'Platzhalter: ' + gruppenbild.alt"
-      >
-        <app-crest-mark class="placeholder-mark" />
-        <span>TODO: Gruppenbild</span>
-      </div>
-    }
-    <figcaption>Foto: {{ gruppenbild.credit }}</figcaption>
+    <img
+      [src]="gruppenbild.src"
+      [alt]="gruppenbild.alt"
+      [width]="gruppenbild.width"
+      [height]="gruppenbild.height"
+      fetchpriority="high"
+    />
+    <figcaption>
+      <span>Von links nach rechts: {{ gruppenbild.personen }}</span>
+      <span class="credit">Foto: {{ gruppenbild.credit }}</span>
+    </figcaption>
   </figure>
 
-  <span class="eyebrow">Team</span>
-  <h2 class="section-title">Mitglieder</h2>
-  <ul class="grid members">
-    @for (m of mitglieder; track $index) {
-      <li class="card member">
-        @if (m.foto) {
-          <img
-            [src]="m.foto"
-            [alt]="'Foto von ' + m.name"
-            width="320"
-            height="320"
-            loading="lazy"
-          />
-        } @else {
-          <div class="photo-placeholder" role="img" aria-label="Platzhalter für Foto">
-            <app-crest-mark class="placeholder-mark" />
-            <span>TODO: Foto</span>
-          </div>
-        }
-        <span class="badge badge-primary role">{{ m.funktion }}</span>
-        <h3>{{ m.name }}</h3>
-        <p class="muted">{{ m.text }}</p>
-      </li>
-    }
-  </ul>
+  <section class="board" aria-labelledby="vorstand-title">
+    <h2 id="vorstand-title" class="section-title">Der Vorstand der ARGE Fechingen</h2>
+    <dl class="card list">
+      @for (m of vorstand; track m.name) {
+        <div class="row">
+          <dt>{{ m.amt }}</dt>
+          <dd>{{ m.name }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
 </div>

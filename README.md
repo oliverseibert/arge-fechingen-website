@@ -103,6 +103,7 @@ Im Supabase-Dashboard unter **Authentication**:
 | `…03_newsletter.sql`              | `newsletter_subscribers` (pending/confirmed/unsubscribed, Token), RLS                        |
 | `…04_storage_news_images.sql`     | Bucket `news-images` (öffentlich lesbar, max. 5 MB, nur Bilder) und Policies                 |
 | `…05_revoke_function_execute.sql` | Trigger-Funktionen nicht per API aufrufbar, `has_role()` nur für angemeldete Benutzer        |
+| `…06_site_settings_all_day.sql`   | `site_settings` (Newsletter an/aus), `events.all_day` für Termine ohne Uhrzeit               |
 
 **Rechte (RLS):**
 
@@ -112,19 +113,20 @@ Im Supabase-Dashboard unter **Authentication**:
 | `events`                 | lesen                                 | alles              | alles               |
 | `newsletter_subscribers` | – (nur über Edge Function)            | –                  | lesen, löschen      |
 | `profiles`               | –                                     | eigene Zeile lesen | alles lesen, ändern |
+| `site_settings`          | lesen                                 | lesen              | lesen, ändern       |
 | Storage `news-images`    | Public URL                            | hochladen, löschen | hochladen, löschen  |
 
 `has_role(r)` ist `true`, wenn der angemeldete Benutzer **aktiv** ist und die Rolle `r` hat; `admin` erfüllt jede Rolle. Neu angelegte Profile sind inaktiv, bis die Einladung sie freischaltet.
 
 ### Edge Functions (`supabase/functions/`)
 
-| Funktion                 | Aufrufer   | Zweck                                                                                               |
-| ------------------------ | ---------- | --------------------------------------------------------------------------------------------------- |
-| `newsletter-subscribe`   | öffentlich | Speichert als `pending`, sendet Bestätigungsmail (Honeypot, 5-Minuten-Sperre gegen Mehrfachversand) |
-| `newsletter-confirm`     | öffentlich | Bestätigt per Token (7 Tage gültig) → `confirmed`                                                   |
-| `newsletter-unsubscribe` | öffentlich | Abmeldung per Token → `unsubscribed`                                                                |
-| `invite-user`            | nur Admin  | `inviteUserByEmail`, setzt Rolle und schaltet frei                                                  |
-| `manage-user`            | nur Admin  | Benutzer deaktivieren (Profil inaktiv + Login gesperrt) bzw. wieder aktivieren                      |
+| Funktion                 | Aufrufer   | Zweck                                                                                                                                |
+| ------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `newsletter-subscribe`   | öffentlich | Speichert als `pending`, sendet Bestätigungsmail (Honeypot, 5-Minuten-Sperre); 403, wenn der Newsletter in den Einstellungen aus ist |
+| `newsletter-confirm`     | öffentlich | Bestätigt per Token (7 Tage gültig) → `confirmed`                                                                                    |
+| `newsletter-unsubscribe` | öffentlich | Abmeldung per Token → `unsubscribed`                                                                                                 |
+| `invite-user`            | nur Admin  | `inviteUserByEmail`, setzt Rolle und schaltet frei                                                                                   |
+| `manage-user`            | nur Admin  | Benutzer deaktivieren (Profil inaktiv + Login gesperrt) bzw. wieder aktivieren                                                       |
 
 `verify_jwt` ist in `supabase/config.toml` abgeschaltet; die Admin-Funktionen prüfen das JWT und die Rolle selbst (funktioniert auch mit den neuen Publishable Keys). Die Mail-Links zeigen auf `/newsletter/bestaetigen?token=…` bzw. `/newsletter/abmelden?token=…`; erst die Seite ruft die Funktion auf, damit Mail-Scanner, die Links vorab öffnen, nichts auslösen.
 
@@ -132,8 +134,8 @@ Im Supabase-Dashboard unter **Authentication**:
 
 Definiert in `src/app/app.routes.server.ts`:
 
-- **Prerender (beim Build):** `/`, `/die-arge`, `/vorstand`, `/fechingen`, `/vereine`, `/kontakt`, `/impressum`, `/datenschutz`
-- **SSR pro Anfrage** mit `s-maxage=60, stale-while-revalidate=600`: `/neues`, `/neues/:slug`, `/jubilaeum-2027` – neue Beiträge und Termine erscheinen also ohne neues Deployment nach spätestens etwa einer Minute. Daten gehen per `TransferState` an den Browser, damit nach der Hydration nicht doppelt geladen wird.
+- **Prerender (beim Build):** `/die-arge`, `/vorstand`, `/fechingen`, `/ev-kirche`, `/vereine`, `/kontakt`, `/impressum`, `/datenschutz`
+- **SSR pro Anfrage** mit `s-maxage=60, stale-while-revalidate=600`: `/`, `/neues`, `/neues/:slug`, `/termine`, `/jubilaeum-2027` – neue Beiträge und Termine erscheinen also ohne neues Deployment nach spätestens etwa einer Minute. Daten gehen per `TransferState` an den Browser, damit nach der Hydration nicht doppelt geladen wird.
 - **Nur Client:** `/admin/**`, `/newsletter/**`
 - Unbekannte Pfade und nicht gefundene Beiträge liefern HTTP 404.
 
@@ -167,10 +169,8 @@ Farben (aus dem Logo) und Typografie stehen als CSS-Variablen in `src/styles.scs
 
 Alle Lücken sind auf der Website als gelbe TODO-Kästen sichtbar:
 
-- **Die ARGE:** Chronik von Günter Nieser
-- **Der Vorstand:** Mitglieder, Fotos, Texte, Gruppenbild (Foto: Heiko Lehmann) in `features/vorstand/vorstand.data.ts`
+- **Die ARGE:** Chronik von Günter Nieser (folgt, bis dahin ausgeblendet)
 - **Fechingen:** Texte stehen (recherchiert, Quellen auf der Seite); ggf. Fotos ergänzen und Texte von Ortskundigen gegenlesen lassen
-- **Vereine:** Daten von Jens in `features/vereine/vereine.data.ts` (Struktur entspricht späteren Tabellen `clubs` / `club_activities`)
-- **Jubiläum 2027 (1250 Jahre Fechingen):** Einleitungstext und Programm; Termine über Admin → Termine
 - **Impressum** und **Datenschutzerklärung**
+- **Newsletter:** vorerst ausgeschaltet (Admin → Einstellungen); vor dem Einschalten Absender-Domain bei Resend verifizieren
 - **Logo:** `src/assets/logo/` enthält eine aus der Vorlage zugeschnittene Variante ohne Internetadresse – bei Bedarf durch die Originaldatei ersetzen

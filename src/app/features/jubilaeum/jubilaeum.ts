@@ -3,12 +3,12 @@ import { EventsService } from '../../data/events.service';
 import { SeoService } from '../../core/seo.service';
 import { EventOverview } from '../../shared/event-overview';
 import { PageHeader } from '../../shared/page-header';
-import { Todo } from '../../shared/todo';
 
 @Component({
   selector: 'app-jubilaeum',
-  imports: [PageHeader, Todo, EventOverview],
+  imports: [PageHeader, EventOverview],
   templateUrl: './jubilaeum.html',
+  styleUrl: './jubilaeum.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Jubilaeum {
@@ -23,7 +23,7 @@ export class Jubilaeum {
       title: 'Jubiläum 2027',
       path: '/jubilaeum-2027',
       description:
-        '1250 Jahre Fechingen: Alle Termine und Veranstaltungen zum Jubiläum 2027 – 777 wurde Fechingen erstmals urkundlich erwähnt.',
+        '1250 Jahre Fechingen: 2027 feiert Fechingen mit vielen Festen über das ganze Jahr – mit Festakt am 6. März 2027 und allen Terminen im Jubiläumsjahr.',
     });
   }
 }

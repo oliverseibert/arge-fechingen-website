@@ -24,6 +24,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/fechingen/fechingen').then((m) => m.Fechingen),
   },
   {
+    path: 'ev-kirche',
+    loadComponent: () => import('./features/kirche/kirche').then((m) => m.Kirche),
+  },
+  {
     path: 'vereine',
     loadComponent: () => import('./features/vereine/vereine').then((m) => m.Vereine),
   },

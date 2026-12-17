@@ -1,42 +1,26 @@
-export interface Vorstandsmitglied {
+export interface Vorstandsamt {
+  amt: string;
   name: string;
-  funktion: string;
-  text: string;
-  /** Pfad unter /assets/vorstand/, null = Platzhalter */
-  foto: string | null;
 }
 
-// TODO: echte Mitglieder, Funktionen, Texte und Fotos eintragen
-export const VORSTAND: Vorstandsmitglied[] = [
-  {
-    name: 'TODO: Name',
-    funktion: 'TODO: 1. Vorsitz',
-    text: 'TODO: kurzer Vorstellungstext',
-    foto: null,
-  },
-  {
-    name: 'TODO: Name',
-    funktion: 'TODO: 2. Vorsitz',
-    text: 'TODO: kurzer Vorstellungstext',
-    foto: null,
-  },
-  {
-    name: 'TODO: Name',
-    funktion: 'TODO: Kasse',
-    text: 'TODO: kurzer Vorstellungstext',
-    foto: null,
-  },
-  {
-    name: 'TODO: Name',
-    funktion: 'TODO: Schriftführung',
-    text: 'TODO: kurzer Vorstellungstext',
-    foto: null,
-  },
+// Vorstand der ARGE Fechingen (Stand September 2026)
+export const VORSTAND: Vorstandsamt[] = [
+  { amt: 'Vorsitzender', name: 'Jens Ammer' },
+  { amt: 'Stellvertretender Vorsitzender', name: 'Peter Strobel' },
+  { amt: 'Kassiererin', name: 'Kerstin Kohl-Leismann' },
+  { amt: 'Schriftführer', name: 'Alexander Schwager' },
+  { amt: 'Beisitzerin', name: 'Celine Leismann' },
+  { amt: 'Beisitzerin', name: 'Ursula Wörner' },
+  { amt: 'Beisitzer', name: 'Thomas Seibert' },
+  { amt: 'Beisitzer', name: 'Jonas Schmitt' },
 ];
 
 export const GRUPPENBILD = {
-  /** null = Platzhalter, sonst z. B. '/assets/vorstand/gruppenbild.webp' */
-  src: null as string | null,
-  alt: 'Gruppenbild des Vorstands der ARGE Fechingen',
+  src: '/assets/bilder/vorstand-2026.webp',
+  width: 1600,
+  height: 797,
+  alt: 'Gruppenbild des Vorstands der ARGE Fechingen: acht Personen stehen nebeneinander vor einem Hang mit Häusern von Fechingen.',
+  personen:
+    'Jonas Schmitt, Kerstin Kohl-Leismann, Thomas Seibert, Peter Strobel, Celine Leismann, Alexander Schwager, Ursula Wörner, Jens Ammer',
   credit: 'Heiko Lehmann',
 };
