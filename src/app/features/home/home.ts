@@ -37,13 +37,13 @@ export class Home {
       path: '/vereine',
       title: 'Vereine',
       text: 'Die 16 Mitgliedsvereine der ARGE.',
-      icon: 'users',
+      icon: 'flag',
     },
     {
       path: '/vorstand',
       title: 'Der Vorstand',
       text: 'Die Menschen hinter der ARGE.',
-      icon: 'user',
+      icon: 'users',
     },
     {
       path: '/jubilaeum-2027',
