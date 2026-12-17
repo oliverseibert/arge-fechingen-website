@@ -32,7 +32,8 @@
 
 h1 {
   margin: 0;
-  width: 100%;
+  // Auf dem Handy etwas Luft links und rechts, damit das Logo nicht so wuchtig wirkt
+  width: 82%;
   max-width: 36rem;
 
   // Der weiße Logo-Hintergrund verschmilzt mit dem hellblauen Verlauf.
@@ -40,6 +41,7 @@ h1 {
   mix-blend-mode: multiply;
 
   @media (min-width: 64rem) {
+    width: 100%;
     grid-area: logo;
     align-self: center;
     justify-self: end;
