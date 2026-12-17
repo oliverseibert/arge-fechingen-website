@@ -28,6 +28,24 @@ export class Home {
       icon: 'newspaper',
     },
     {
+      path: '/die-arge',
+      title: 'Die ARGE',
+      text: 'Wer wir sind und was wir tun.',
+      icon: 'landmark',
+    },
+    {
+      path: '/vereine',
+      title: 'Vereine',
+      text: 'Die 16 Mitgliedsvereine der ARGE.',
+      icon: 'users',
+    },
+    {
+      path: '/vorstand',
+      title: 'Der Vorstand',
+      text: 'Die Menschen hinter der ARGE.',
+      icon: 'users',
+    },
+    {
       path: '/jubilaeum-2027',
       title: 'Jubiläum 2027',
       text: '1250 Jahre Fechingen – alle Termine im Überblick.',
@@ -38,24 +56,6 @@ export class Home {
       title: 'Ev. Kirche',
       text: 'Das älteste Gebäude in Fechingen – und Teil unseres Logos.',
       icon: 'landmark',
-    },
-    {
-      path: '/vereine',
-      title: 'Vereine',
-      text: 'Die 16 Mitgliedsvereine der ARGE.',
-      icon: 'users',
-    },
-    {
-      path: '/die-arge',
-      title: 'Die ARGE',
-      text: 'Wer wir sind und was wir tun.',
-      icon: 'landmark',
-    },
-    {
-      path: '/vorstand',
-      title: 'Der Vorstand',
-      text: 'Die Menschen hinter der ARGE.',
-      icon: 'users',
     },
   ];
 
