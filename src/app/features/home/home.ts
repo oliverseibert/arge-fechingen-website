@@ -31,7 +31,7 @@ export class Home {
       path: '/die-arge',
       title: 'Die ARGE',
       text: 'Wer wir sind und was wir tun.',
-      icon: 'landmark',
+      icon: 'handshake',
     },
     {
       path: '/vereine',
@@ -43,7 +43,7 @@ export class Home {
       path: '/vorstand',
       title: 'Der Vorstand',
       text: 'Die Menschen hinter der ARGE.',
-      icon: 'users',
+      icon: 'user',
     },
     {
       path: '/jubilaeum-2027',
@@ -55,7 +55,7 @@ export class Home {
       path: '/ev-kirche',
       title: 'Ev. Kirche',
       text: 'Das älteste Gebäude in Fechingen – und Teil unseres Logos.',
-      icon: 'landmark',
+      icon: 'church',
     },
   ];
 
