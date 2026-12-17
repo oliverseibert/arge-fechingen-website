@@ -17,7 +17,6 @@ export const MAIN_NAV = [
   { path: '/termine', label: 'Termine' },
   { path: '/die-arge', label: 'Die ARGE' },
   { path: '/vorstand', label: 'Der Vorstand' },
-  { path: '/fechingen', label: 'Fechingen' },
   { path: '/ev-kirche', label: 'Ev. Kirche' },
   { path: '/vereine', label: 'Vereine' },
   { path: '/jubilaeum-2027', label: 'Jubiläum 2027' },

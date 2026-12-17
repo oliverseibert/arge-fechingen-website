@@ -134,7 +134,7 @@ Im Supabase-Dashboard unter **Authentication**:
 
 Definiert in `src/app/app.routes.server.ts`:
 
-- **Prerender (beim Build):** `/die-arge`, `/vorstand`, `/fechingen`, `/ev-kirche`, `/vereine`, `/kontakt`, `/impressum`, `/datenschutz`
+- **Prerender (beim Build):** `/die-arge`, `/vorstand`, `/ev-kirche`, `/vereine`, `/kontakt`, `/impressum`, `/datenschutz`
 - **SSR pro Anfrage** mit `s-maxage=60, stale-while-revalidate=600`: `/`, `/neues`, `/neues/:slug`, `/termine`, `/jubilaeum-2027` – neue Beiträge und Termine erscheinen also ohne neues Deployment nach spätestens etwa einer Minute. Daten gehen per `TransferState` an den Browser, damit nach der Hydration nicht doppelt geladen wird.
 - **Nur Client:** `/admin/**`, `/newsletter/**`
 - Unbekannte Pfade und nicht gefundene Beiträge liefern HTTP 404.
@@ -170,7 +170,7 @@ Farben (aus dem Logo) und Typografie stehen als CSS-Variablen in `src/styles.scs
 Alle Lücken sind auf der Website als gelbe TODO-Kästen sichtbar:
 
 - **Die ARGE:** Chronik von Günter Nieser (folgt, bis dahin ausgeblendet)
-- **Fechingen:** Texte stehen (recherchiert, Quellen auf der Seite); ggf. Fotos ergänzen und Texte von Ortskundigen gegenlesen lassen
+- **Fechingen:** Seite vorerst entfernt; der recherchierte Stand liegt in der Git-Historie (Commit d4647b5, `src/app/features/fechingen/`)
 - **Impressum** und **Datenschutzerklärung**
 - **Newsletter:** vorerst ausgeschaltet (Admin → Einstellungen); vor dem Einschalten Absender-Domain bei Resend verifizieren
 - **Logo:** `src/assets/logo/` enthält eine aus der Vorlage zugeschnittene Variante ohne Internetadresse – bei Bedarf durch die Originaldatei ersetzen

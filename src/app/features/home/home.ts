@@ -35,10 +35,10 @@ export class Home {
       icon: 'sparkles',
     },
     {
-      path: '/fechingen',
-      title: 'Fechingen',
-      text: 'Die Geschichte des Dorfes und seiner berühmtesten Tochter, der Gänsegretel.',
-      icon: 'map-pin',
+      path: '/ev-kirche',
+      title: 'Ev. Kirche',
+      text: 'Das älteste Gebäude in Fechingen – und Teil unseres Logos.',
+      icon: 'landmark',
     },
     {
       path: '/vereine',
