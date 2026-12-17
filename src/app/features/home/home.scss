@@ -11,8 +11,19 @@
   text-align: center;
   padding-block: var(--space-4) var(--space-6);
 
+  // Desktop: Text links, Logo rechts
   @media (min-width: 64rem) {
-    padding-block: var(--space-5) var(--space-7);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      'lead logo'
+      'actions logo';
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: start;
+    column-gap: var(--space-6);
+    text-align: left;
+    padding-block: var(--space-6) var(--space-7);
   }
 }
 
@@ -20,6 +31,12 @@ h1 {
   margin: 0;
   width: 100%;
   max-width: 36rem;
+
+  @media (min-width: 64rem) {
+    grid-area: logo;
+    align-self: center;
+    justify-self: end;
+  }
 }
 
 .hero-logo {
@@ -34,6 +51,13 @@ h1 {
   margin: var(--space-4) auto 0;
   max-width: 34rem;
   animation-delay: 80ms;
+
+  @media (min-width: 64rem) {
+    grid-area: lead;
+    align-self: end;
+    margin: 0;
+    font-size: clamp(1.25rem, 0.9rem + 0.8vw, 1.5rem);
+  }
 }
 
 .hero-actions {
@@ -41,6 +65,12 @@ h1 {
   margin-top: var(--space-4);
   gap: var(--space-3);
   animation-delay: 160ms;
+
+  @media (min-width: 64rem) {
+    grid-area: actions;
+    justify-content: flex-start;
+    margin-top: var(--space-5);
+  }
 }
 
 .quick h2 {
