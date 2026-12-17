@@ -42,15 +42,17 @@ import { Icon } from './icon';
                 <ul class="meta">
                   <li>
                     <app-icon name="clock" />
-                    <time [attr.datetime]="event.starts_at">{{ formatEventStart(event) }}</time>
-                    @if (formatEventEnd(event); as end) {
-                      – <time [attr.datetime]="event.ends_at">{{ end }}</time>
-                    }
+                    <span
+                      ><time [attr.datetime]="event.starts_at">{{ formatEventStart(event) }}</time>
+                      @if (formatEventEnd(event); as end) {
+                        – <time [attr.datetime]="event.ends_at">{{ end }}</time>
+                      }
+                    </span>
                   </li>
                   @if (event.location) {
                     <li>
-                      <app-icon name="map-pin" /><span class="visually-hidden">Ort: </span
-                      >{{ event.location }}
+                      <app-icon name="map-pin" />
+                      <span><span class="visually-hidden">Ort: </span>{{ event.location }}</span>
                     </li>
                   }
                 </ul>
@@ -128,11 +130,14 @@ import { Icon } from './icon';
       color: var(--color-text-muted);
       li {
         display: flex;
-        align-items: center;
-        flex-wrap: wrap;
+        align-items: baseline;
         gap: 0.4rem;
       }
       app-icon {
+        flex-shrink: 0;
+        align-self: flex-start;
+        // Mittig zur ersten Textzeile
+        margin-top: calc((1lh - 0.95rem) / 2);
         width: 0.95rem;
         height: 0.95rem;
         color: var(--color-primary);
