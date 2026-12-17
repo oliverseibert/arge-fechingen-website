@@ -1,6 +1,9 @@
 // Weißer Kopfbereich, damit der weiße Hintergrund des Logos mit der Seite verschmilzt
 .hero {
-  background: var(--color-bg);
+  // Wie der Seitenkopf der Unterseiten, nur ohne Wappen
+  background:
+    radial-gradient(40rem 24rem at 100% 0%, var(--color-accent), transparent 70%),
+    var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -32,6 +35,10 @@ h1 {
   width: 100%;
   max-width: 36rem;
 
+  // Der weiße Logo-Hintergrund verschmilzt mit dem hellblauen Verlauf.
+  // Auf dem h1, weil dessen Einblend-Animation einen eigenen Stapelkontext bildet.
+  mix-blend-mode: multiply;
+
   @media (min-width: 64rem) {
     grid-area: logo;
     align-self: center;
@@ -43,8 +50,6 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
-  // Falls der Hintergrund nicht exakt weiß ist: Weiß im Logo „verschwindet“
-  mix-blend-mode: multiply;
 }
 
 .lead {
