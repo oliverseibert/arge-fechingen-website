@@ -82,14 +82,26 @@ h1 {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
 }
 
+// Kompakt: Icon und Titel in einer Zeile
+.quick .card {
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
 .card-top {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: var(--space-4);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.quick .icon-tile {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
 }
 
 .corner {
+  align-self: flex-start;
   color: var(--color-text-muted);
   transition:
     transform 0.2s,
@@ -97,12 +109,14 @@ h1 {
 }
 
 .card:hover .corner {
+  align-self: flex-start;
   color: var(--color-primary);
   transform: translate(2px, -2px);
 }
 
 h3 {
-  margin-bottom: var(--space-1);
+  flex: 1;
+  margin: 0;
 
   a {
     color: var(--color-navy);

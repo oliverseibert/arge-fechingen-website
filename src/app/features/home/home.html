@@ -34,11 +34,11 @@
       <li class="card card-interactive">
         <div class="card-top">
           <span class="icon-tile"><app-icon [name]="link.icon" /></span>
+          <h3>
+            <a [routerLink]="link.path" class="stretched-link">{{ link.title }}</a>
+          </h3>
           <app-icon name="arrow-up-right" class="corner" />
         </div>
-        <h3>
-          <a [routerLink]="link.path" class="stretched-link">{{ link.title }}</a>
-        </h3>
         <p class="muted">{{ link.text }}</p>
       </li>
     }
