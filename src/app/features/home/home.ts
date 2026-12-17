@@ -3,7 +3,6 @@ import { RouterLink } from '@angular/router';
 import { SeoService } from '../../core/seo.service';
 import { CrestMark } from '../../shared/crest-mark';
 import { Icon, IconName } from '../../shared/icon';
-import { FeaturedPoster } from '../../shared/featured-poster';
 import { UpcomingEvents } from '../../shared/upcoming-events';
 
 interface QuickLink {
@@ -15,7 +14,7 @@ interface QuickLink {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, CrestMark, Icon, UpcomingEvents, FeaturedPoster],
+  imports: [RouterLink, CrestMark, Icon, UpcomingEvents],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
