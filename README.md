@@ -171,6 +171,7 @@ Alle Lücken sind auf der Website als gelbe TODO-Kästen sichtbar:
 
 - **Die ARGE:** Chronik von Günter Nieser (folgt, bis dahin ausgeblendet)
 - **Fechingen:** Seite vorerst entfernt; der recherchierte Stand liegt in der Git-Historie (Commit d4647b5, `src/app/features/fechingen/`)
-- **Impressum** und **Datenschutzerklärung**
+- **Impressum**
+- **Datenschutzerklärung:** Entwurf steht, vor dem Livegang fachlich prüfen lassen; bei neuen Diensten ergänzen
 - **Newsletter:** vorerst ausgeschaltet (Admin → Einstellungen); vor dem Einschalten Absender-Domain bei Resend verifizieren
 - **Logo:** `src/assets/logo/` enthält eine aus der Vorlage zugeschnittene Variante ohne Internetadresse – bei Bedarf durch die Originaldatei ersetzen
