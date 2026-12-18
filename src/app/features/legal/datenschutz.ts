@@ -18,7 +18,7 @@ import { PageHeader } from '../../shared/page-header';
         <h2>1. Verantwortlicher</h2>
         <p>
           Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br />
-          Arbeitsgemeinschaft Fechinger Ortsvereine<br />
+          Arbeitsgemeinschaft Fechinger Ortsvereine e.&nbsp;V.<br />
           Römerbergstraße 6<br />
           66130 Saarbrücken<br />
           vertreten durch den Vorsitzenden Jens Ammer<br />
