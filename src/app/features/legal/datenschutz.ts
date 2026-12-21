@@ -5,9 +5,10 @@ import { PageHeader } from '../../shared/page-header';
 
 // Entwurf, zugeschnitten auf das, was die Seite tatsächlich nutzt (Stand Dezember 2026):
 // Vercel (Hosting), Supabase in Frankfurt (Datenbank, Bilder, Admin-Login), Resend (Newsletter),
-// selbst gehostete Schriften, keine Cookies, kein Tracking.
-// Vor dem Livegang fachlich prüfen lassen. Bei neuen Diensten (z. B. Karten, Videos,
-// Statistik) muss dieser Text ergänzt werden.
+// Vercel Web Analytics (cookielos, ohne /admin und ohne URL-Parameter, siehe app.ts),
+// selbst gehostete Schriften, keine Cookies.
+// Vor dem Livegang fachlich prüfen lassen. Bei neuen Diensten (z. B. Karten, Videos)
+// muss dieser Text ergänzt werden.
 @Component({
   selector: 'app-datenschutz',
   imports: [PageHeader],
@@ -33,9 +34,9 @@ import { PageHeader } from '../../shared/page-header';
         <p>
           Wir verarbeiten personenbezogene Daten nur, soweit das für den Betrieb dieser Website und
           unserer Angebote nötig ist. Diese Website setzt keine Cookies zu Werbe- oder
-          Statistikzwecken ein und nutzt keine Analyse- oder Tracking-Dienste. Die verwendeten
-          Schriftarten liegen auf unserem eigenen Server; beim Aufruf werden keine Daten an Dritte
-          wie Google übertragen.
+          Statistikzwecken ein. Für eine einfache Besucherstatistik nutzen wir einen Dienst, der
+          ohne Cookies auskommt (siehe Abschnitt 4). Die verwendeten Schriftarten liegen auf unserem
+          eigenen Server; beim Aufruf werden keine Daten an Dritte wie Google übertragen.
         </p>
 
         <h2>3. Hosting und Server-Logfiles</h2>
@@ -57,7 +58,30 @@ import { PageHeader } from '../../shared/page-header';
           festgestellt hat (Art. 45 DSGVO). Mit Vercel besteht ein Vertrag zur Auftragsverarbeitung.
         </p>
 
-        <h2>4. Datenbank und Bilder</h2>
+        <h2>4. Besucherstatistik mit Vercel Web Analytics</h2>
+        <p>
+          Um zu erfahren, welche Seiten wie häufig aufgerufen werden, nutzen wir Vercel Web
+          Analytics, einen Dienst unseres Hosters Vercel Inc. (USA). Dabei werden die aufgerufene
+          Seite (ohne Parameter in der Adresse), die Seite, von der Sie gekommen sind, das Land
+          sowie Browser, Betriebssystem und Gerätetyp erfasst.
+        </p>
+        <p>
+          Es werden keine Cookies gesetzt und keine Daten in Ihrem Browser gespeichert oder aus ihm
+          ausgelesen. Um Aufrufe zu zählen, bildet Vercel aus der Anfrage einen Hashwert, der nach
+          24 Stunden verworfen wird. Ein Wiedererkennen über mehrere Tage oder über andere Websites
+          hinweg ist damit nicht möglich. Wir sehen nur zusammengefasste Zahlen und können daraus
+          keine Rückschlüsse auf einzelne Personen ziehen. Der Verwaltungsbereich wird nicht
+          erfasst.
+        </p>
+        <p>
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt darin,
+          unser Angebot an den Bedürfnissen der Besucherinnen und Besucher auszurichten. Sie können
+          der Verarbeitung jederzeit widersprechen; die Erfassung lässt sich außerdem mit gängigen
+          Inhaltsblockern im Browser verhindern. Für die Übermittlung in die USA gilt das in
+          Abschnitt 3 Gesagte.
+        </p>
+
+        <h2>5. Datenbank und Bilder</h2>
         <p>
           Inhalte wie Neuigkeiten, Termine und Bilder speichern wir beim Dienst Supabase. Die Daten
           liegen auf Servern in Frankfurt am Main. Beim Laden von Inhalten und Bildern wird Ihre
@@ -66,7 +90,7 @@ import { PageHeader } from '../../shared/page-header';
           EU-Standardvertragsklauseln einschließt.
         </p>
 
-        <h2>5. Anmeldung im Verwaltungsbereich</h2>
+        <h2>6. Anmeldung im Verwaltungsbereich</h2>
         <p>
           Der Verwaltungsbereich ist nur für Mitglieder des Vorstands bestimmt. Bei der Anmeldung
           werden E-Mail-Adresse und Passwort über Supabase geprüft; anschließend wird ein
@@ -75,7 +99,7 @@ import { PageHeader } from '../../shared/page-header';
           im Browser gespeichert.
         </p>
 
-        <h2>6. Newsletter</h2>
+        <h2>7. Newsletter</h2>
         <p>
           Wenn Sie sich für unseren Newsletter anmelden, speichern wir Ihre E-Mail-Adresse sowie den
           Zeitpunkt der Anmeldung und der Bestätigung. Die Anmeldung erfolgt im
@@ -95,14 +119,14 @@ import { PageHeader } from '../../shared/page-header';
           der EU-Standardvertragsklauseln; mit Resend besteht ein Vertrag zur Auftragsverarbeitung.
         </p>
 
-        <h2>7. Kontakt per E-Mail</h2>
+        <h2>8. Kontakt per E-Mail</h2>
         <p>
           Wenn Sie uns per E-Mail schreiben, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu
           beantworten (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen die Daten, sobald sie dafür nicht
           mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.
         </p>
 
-        <h2>8. Ihre Rechte</h2>
+        <h2>9. Ihre Rechte</h2>
         <p>Sie haben jederzeit das Recht auf</p>
         <ul>
           <li>Auskunft über Ihre bei uns gespeicherten Daten (Art. 15 DSGVO),</li>

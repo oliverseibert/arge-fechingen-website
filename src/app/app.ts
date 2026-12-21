@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
-import { inject as injectAnalytics } from '@vercel/analytics';
+import { type BeforeSendEvent, inject as injectAnalytics } from '@vercel/analytics';
 import { Header } from './layout/header';
 import { Footer } from './layout/footer';
 
@@ -45,9 +45,19 @@ export class App {
   constructor() {
     if (isPlatformBrowser(inject(PLATFORM_ID))) {
       redirectAuthLinks();
-      injectAnalytics();
+      injectAnalytics({ beforeSend: withoutPrivateData });
     }
   }
+}
+
+/**
+ * Statistik datensparsam: Verwaltungsbereich wird nicht gezählt, und Parameter wie
+ * Newsletter-Tokens (?token=…) oder Anmelde-Links (#access_token=…) werden vor dem Senden entfernt.
+ */
+function withoutPrivateData(event: BeforeSendEvent): BeforeSendEvent | null {
+  const url = new URL(event.url);
+  if (url.pathname.startsWith('/admin')) return null;
+  return { ...event, url: url.origin + url.pathname };
 }
 
 const AUTH_LINK_TYPES = ['invite', 'recovery', 'signup', 'magiclink'];
