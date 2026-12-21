@@ -193,6 +193,7 @@ export type Database = {
         Args: { required_role: Database["public"]["Enums"]["app_role"] }
         Returns: boolean
       }
+      update_own_name: { Args: { new_name: string }; Returns: undefined }
     }
     Enums: {
       app_role: "admin" | "content_creator"

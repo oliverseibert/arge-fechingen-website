@@ -25,6 +25,26 @@ import { formatDateTime } from '../../../shared/format';
     td select {
       width: auto;
     }
+    .name-edit {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      align-items: center;
+      input {
+        width: auto;
+        flex: 1 1 10rem;
+      }
+    }
+    .link-button {
+      margin-left: var(--space-1);
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--color-primary-ink);
+      font-size: 0.85rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -53,6 +73,8 @@ export class Users {
   protected readonly inviting = signal(false);
   protected readonly busyId = signal<string | null>(null);
   protected readonly message = signal<{ text: string; error?: boolean } | null>(null);
+  protected readonly editingId = signal<string | null>(null);
+  protected readonly editName = signal('');
 
   protected roleLabel(role: AppRole): string {
     return ROLE_LABELS[role];
@@ -89,6 +111,36 @@ export class Users {
         .eq('id', user.id);
       if (error) throw error;
       return `Rolle von ${user.email} ist jetzt „${ROLE_LABELS[role]}“.`;
+    });
+  }
+
+  protected startEdit(user: Profile): void {
+    this.editName.set(user.name ?? '');
+    this.editingId.set(user.id);
+  }
+
+  protected cancelEdit(): void {
+    this.editingId.set(null);
+  }
+
+  protected async saveName(user: Profile): Promise<void> {
+    const name = this.editName().trim() || null;
+    if (name === user.name) {
+      this.cancelEdit();
+      return;
+    }
+    await this.run(user, async () => {
+      const { error } = await this.supabase.required
+        .from('profiles')
+        .update({ name })
+        .eq('id', user.id);
+      if (error) throw error;
+      this.cancelEdit();
+      // Eigenen Namen auch in der Seitenleiste aktualisieren
+      if (this.isSelf(user)) await this.auth.loadProfile();
+      return name
+        ? `Name von ${user.email} ist jetzt „${name}“.`
+        : `Name von ${user.email} entfernt.`;
     });
   }
 

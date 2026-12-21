@@ -9,11 +9,13 @@ import { SeoService } from '../../core/seo.service';
   template: `
     <div class="container admin">
       <aside class="side">
-        <p class="user">
-          <strong>{{ auth.profile()?.name || auth.profile()?.email }}</strong
-          ><br />
+        <div class="user">
+          @if (auth.profile()?.name) {
+            <strong class="name">{{ auth.profile()?.name }}</strong>
+          }
+          <span class="email">{{ emailLocal() }}<wbr />{{ emailDomain() }}</span>
           <span class="badge">{{ roleLabel() }}</span>
-        </p>
+        </div>
         <nav aria-label="Admin-Navigation">
           <ul>
             <li>
@@ -61,6 +63,11 @@ import { SeoService } from '../../core/seo.service';
                 >
               </li>
             }
+            <li>
+              <a routerLink="/admin/profil" routerLinkActive="active" ariaCurrentWhenActive="page"
+                >Mein Profil</a
+              >
+            </li>
           </ul>
         </nav>
         <button type="button" class="btn btn-secondary btn-small" (click)="logout()">
@@ -94,6 +101,18 @@ import { SeoService } from '../../core/seo.service';
       }
     }
     .user {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-1);
+      margin-bottom: var(--space-3);
+    }
+    .name {
+      overflow-wrap: anywhere;
+    }
+    .email {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
       overflow-wrap: anywhere;
     }
     ul {
@@ -127,6 +146,19 @@ export class AdminShell {
 
   constructor() {
     inject(SeoService).set({ title: 'Verwaltung', noindex: true });
+  }
+
+  // Umbruch nur vor dem @, nicht mitten in der Adresse
+  protected emailLocal(): string {
+    const email = this.auth.profile()?.email ?? '';
+    const at = email.indexOf('@');
+    return at < 0 ? email : email.slice(0, at);
+  }
+
+  protected emailDomain(): string {
+    const email = this.auth.profile()?.email ?? '';
+    const at = email.indexOf('@');
+    return at < 0 ? '' : email.slice(at);
   }
 
   protected roleLabel(): string {

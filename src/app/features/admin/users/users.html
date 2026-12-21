@@ -54,8 +54,40 @@
         @for (user of users.value(); track user.id) {
           <tr>
             <td>
-              <strong>{{ user.name || '–' }}</strong
-              ><br />
+              @if (editingId() === user.id) {
+                <form class="name-edit" (submit)="$event.preventDefault(); saveName(user)">
+                  <label class="visually-hidden" [for]="'name-' + user.id"
+                    >Name von {{ user.email }}</label
+                  >
+                  <input
+                    [id]="'name-' + user.id"
+                    type="text"
+                    name="name"
+                    maxlength="100"
+                    autocomplete="off"
+                    [value]="editName()"
+                    (input)="editName.set($any($event.target).value)"
+                    (keydown.escape)="cancelEdit()"
+                  />
+                  <button type="submit" class="btn btn-small" [disabled]="busyId() === user.id">
+                    Speichern
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-small" (click)="cancelEdit()">
+                    Abbrechen
+                  </button>
+                </form>
+              } @else {
+                <strong>{{ user.name || '–' }}</strong>
+                <button
+                  type="button"
+                  class="link-button"
+                  [attr.aria-label]="'Name von ' + user.email + ' ändern'"
+                  (click)="startEdit(user)"
+                >
+                  ändern
+                </button>
+              }
+              <br />
               {{ user.email }}
               @if (isSelf(user)) {
                 <span class="badge">Sie</span>

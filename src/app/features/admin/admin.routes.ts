@@ -22,6 +22,10 @@ export const adminRoutes: Routes = [
     children: [
       { path: '', loadComponent: () => import('./dashboard').then((m) => m.Dashboard) },
       {
+        path: 'profil',
+        loadComponent: () => import('./profile/profile').then((m) => m.ProfilePage),
+      },
+      {
         path: 'news',
         canActivate: [roleGuard('content_creator')],
         loadComponent: () => import('./news/news-admin-list').then((m) => m.NewsAdminList),

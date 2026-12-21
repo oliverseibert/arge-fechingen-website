@@ -65,6 +65,13 @@ export class AuthService {
     this.passwordRecovery.set(false);
   }
 
+  /** Eigenen Anzeigenamen ändern (leer = kein Name). */
+  async updateOwnName(name: string): Promise<void> {
+    const { error } = await this.supabase.required.rpc('update_own_name', { new_name: name });
+    if (error) throw error;
+    await this.loadProfile();
+  }
+
   private async doInit(): Promise<void> {
     const client = this.supabase.required;
     client.auth.onAuthStateChange((event, session) => {
