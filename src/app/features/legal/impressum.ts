@@ -19,7 +19,7 @@ import { PageHeader } from '../../shared/page-header';
         </p>
 
         <h2>Vertreten durch</h2>
-        <p>den Vorsitzenden Jens Ammer</p>
+        <p>den Vorsitzenden</p>
 
         <h2>Kontakt</h2>
         <p>
@@ -34,17 +34,7 @@ import { PageHeader } from '../../shared/page-header';
         </p>
 
         <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-        <p>
-          Jens Ammer<br />
-          Römerbergstraße 6<br />
-          66130 Saarbrücken
-        </p>
-
-        <h2>Bildnachweise</h2>
-        <p>
-          Gruppenbild des Vorstands: Heiko Lehmann<br />
-          Fotos der ev. Kirche und der Gänsegretel: Jens Ammer
-        </p>
+        <p>Der Vorsitzende</p>
       </article>
     </div>
   `,
