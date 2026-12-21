@@ -21,7 +21,7 @@ import { PageHeader } from '../../shared/page-header';
           Arbeitsgemeinschaft Fechinger Ortsvereine e.&nbsp;V.<br />
           Römerbergstraße 6<br />
           66130 Saarbrücken<br />
-          vertreten durch den Vorsitzenden Jens Ammer<br />
+          vertreten durch den Vorsitzenden<br />
           E-Mail: <a [href]="'mailto:' + email">{{ email }}</a>
         </p>
         <p>
