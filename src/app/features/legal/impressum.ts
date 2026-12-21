@@ -2,12 +2,11 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { SeoService } from '../../core/seo.service';
 import { PageHeader } from '../../shared/page-header';
-import { Todo } from '../../shared/todo';
 
 // Angaben nach § 5 DDG und § 18 Abs. 2 MStV
 @Component({
   selector: 'app-impressum',
-  imports: [PageHeader, Todo],
+  imports: [PageHeader],
   template: `
     <app-page-header title="Impressum" />
     <div class="container section">
@@ -30,9 +29,9 @@ import { Todo } from '../../shared/todo';
         <h2>Registereintrag</h2>
         <p>
           Eintragung im Vereinsregister<br />
-          Registergericht: Amtsgericht Saarbrücken
+          Registergericht: Amtsgericht Saarbrücken<br />
+          Registernummer: VR&nbsp;3186
         </p>
-        <app-todo>Registernummer nachtragen (Zeile „Registernummer: VR …“).</app-todo>
 
         <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
         <p>
