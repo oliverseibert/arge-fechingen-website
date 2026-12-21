@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
+import { inject as injectAnalytics } from '@vercel/analytics';
 import { Header } from './layout/header';
 import { Footer } from './layout/footer';
 
@@ -42,7 +43,10 @@ import { Footer } from './layout/footer';
 })
 export class App {
   constructor() {
-    if (isPlatformBrowser(inject(PLATFORM_ID))) redirectAuthLinks();
+    if (isPlatformBrowser(inject(PLATFORM_ID))) {
+      redirectAuthLinks();
+      injectAnalytics();
+    }
   }
 }
 
