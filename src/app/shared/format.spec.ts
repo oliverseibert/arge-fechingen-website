@@ -1,4 +1,4 @@
-import { formatEventEnd, formatEventStart, slugify } from './format';
+import { formatEventEnd, formatEventStart, normalizeUrl, slugWithDate, slugify } from './format';
 
 describe('slugify', () => {
   it('ersetzt Umlaute und Sonderzeichen', () => {
@@ -9,6 +9,24 @@ describe('slugify', () => {
 
   it('entfernt Bindestriche am Rand', () => {
     expect(slugify('  – Hallo –  ')).toBe('hallo');
+  });
+});
+
+describe('slugWithDate', () => {
+  it('hängt das Datum in deutscher Ortszeit an', () => {
+    // 23:30 UTC ist in Deutschland schon der nächste Tag
+    expect(slugWithDate('sommerfest', new Date('2027-07-02T23:30:00Z'))).toBe(
+      'sommerfest-2027-07-03',
+    );
+  });
+});
+
+describe('normalizeUrl', () => {
+  it('ergänzt https:// und mailto:', () => {
+    expect(normalizeUrl('www.example.de')).toBe('https://www.example.de');
+    expect(normalizeUrl('info@example.de')).toBe('mailto:info@example.de');
+    expect(normalizeUrl('/neues')).toBe('/neues');
+    expect(normalizeUrl('  ')).toBe('');
   });
 });
 

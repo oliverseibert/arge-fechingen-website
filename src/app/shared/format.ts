@@ -16,6 +16,13 @@ const timeFormat = new Intl.DateTimeFormat('de-DE', {
   hour: '2-digit',
   minute: '2-digit',
 });
+// en-CA liefert JJJJ-MM-TT
+const isoDayFormat = new Intl.DateTimeFormat('en-CA', {
+  timeZone: TIME_ZONE,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
 const dateTimeFormat = new Intl.DateTimeFormat('de-DE', {
   timeZone: TIME_ZONE,
   dateStyle: 'medium',
@@ -94,4 +101,18 @@ export function formatEventEnd(event: EventTimes): string | null {
   if (event.all_day) return sameDay ? null : formatDayMonth(end);
   const time = `${formatTime(end)} Uhr`;
   return sameDay ? time : `${formatDayMonth(end)} ${time}`;
+}
+
+/** Slug mit angehängtem Datum (Ortszeit), z. B. „sommerfest-2027-07-03“. */
+export function slugWithDate(slug: string, date: Date): string {
+  return `${slug}-${isoDayFormat.format(date)}`;
+}
+
+/** Adresse vervollständigen: „www.example.de“ → „https://www.example.de“. */
+export function normalizeUrl(url: string): string {
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  if (/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(trimmed)) return trimmed;
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return `mailto:${trimmed}`;
+  return `https://${trimmed}`;
 }

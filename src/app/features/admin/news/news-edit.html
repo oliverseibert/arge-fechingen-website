@@ -7,30 +7,62 @@
   <form [formGroup]="form" (ngSubmit)="save()" class="editor">
     <div class="form-field">
       <label for="news-title">Titel</label>
-      <input id="news-title" type="text" formControlName="title" required />
+      <input
+        id="news-title"
+        type="text"
+        formControlName="title"
+        required
+        (blur)="titleLeft.set(true)"
+      />
       @if (form.controls.title.touched && form.controls.title.invalid) {
         <span class="error">Bitte einen Titel eingeben (max. 200 Zeichen).</span>
       }
     </div>
 
-    <div class="form-field">
-      <label for="news-slug">Slug (URL)</label>
-      <input
-        id="news-slug"
-        type="text"
-        formControlName="slug"
-        (input)="onSlugInput()"
-        required
-        aria-describedby="news-slug-hint"
-      />
-      <span id="news-slug-hint" class="hint"
-        >Adresse: /neues/{{ form.controls.slug.value || '…' }} – nur Kleinbuchstaben, Ziffern und
-        Bindestriche.</span
-      >
-      @if (form.controls.slug.touched && form.controls.slug.invalid) {
-        <span class="error">Ungültiger Slug.</span>
-      }
-    </div>
+    @if (slugEditing()) {
+      <div class="form-field">
+        <label for="news-slug">Adresse der Seite</label>
+        <div class="slug-input">
+          <span class="slug-prefix" aria-hidden="true">{{ siteHost }}/neues/</span>
+          <input
+            id="news-slug"
+            type="text"
+            formControlName="slug"
+            (input)="onSlugInput()"
+            (blur)="onSlugBlur()"
+            required
+            aria-describedby="news-slug-hint"
+          />
+          <button type="button" class="btn btn-secondary btn-small" (click)="closeSlug()">
+            Fertig
+          </button>
+        </div>
+        <span id="news-slug-hint" class="hint">
+          Nur Kleinbuchstaben, Ziffern und Bindestriche.
+          @if (existing()) {
+            Achtung: Nach einer Änderung funktionieren bereits geteilte Links nicht mehr.
+          } @else {
+            Leer lassen, um sie wieder aus dem Titel zu erzeugen.
+          }
+        </span>
+        @if (form.controls.slug.touched && form.controls.slug.invalid) {
+          <span class="error">Bitte eine gültige Adresse eingeben.</span>
+        }
+      </div>
+    } @else if (slugVisible()) {
+      <p class="slug-preview">
+        <span class="muted">Erreichbar unter</span>
+        <span class="slug-url">{{ siteHost }}/neues/{{ form.controls.slug.value }}</span>
+        <button
+          type="button"
+          class="btn btn-secondary btn-small"
+          aria-label="Adresse der Seite ändern"
+          (click)="slugOpen.set(true)"
+        >
+          ändern
+        </button>
+      </p>
+    }
 
     <div class="form-field">
       <label for="news-teaser">Teaser</label>
@@ -46,30 +78,17 @@
     </div>
 
     <div class="form-field">
-      <div class="label-row">
-        <label for="news-content">Inhalt (Markdown)</label>
-        <button
-          type="button"
-          class="btn btn-secondary btn-small"
-          [attr.aria-pressed]="preview()"
-          (click)="preview.set(!preview())"
-        >
-          {{ preview() ? 'Bearbeiten' : 'Vorschau' }}
-        </button>
-      </div>
-      @if (preview()) {
-        <div class="preview card" [innerHTML]="previewContent() | markdown"></div>
-      } @else {
-        <textarea
-          id="news-content"
-          formControlName="content"
-          rows="16"
-          aria-describedby="news-content-hint"
-        ></textarea>
-        <span id="news-content-hint" class="hint"
-          >**fett**, *kursiv*, ## Überschrift, - Liste, [Link](https://…)</span
-        >
-      }
+      <!-- Der Editor ist kein <input>; die Beschriftung verweist per aria-labelledby darauf -->
+      <span id="news-content-label" class="field-label">Inhalt</span>
+      <app-markdown-editor
+        labelledBy="news-content-label"
+        describedBy="news-content-hint"
+        formControlName="content"
+      />
+      <span id="news-content-hint" class="hint"
+        >Schreiben wie in einer Textverarbeitung. Formatieren über die Knöpfe oder mit
+        Tastenkürzeln, z. B. Strg/⌘+B für fett.</span
+      >
     </div>
 
     <fieldset class="form-field image">
