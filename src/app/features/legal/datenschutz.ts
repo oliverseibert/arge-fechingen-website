@@ -95,8 +95,10 @@ import { PageHeader } from '../../shared/page-header';
           Der Verwaltungsbereich ist nur für Mitglieder des Vorstands bestimmt. Bei der Anmeldung
           werden E-Mail-Adresse und Passwort über Supabase geprüft; anschließend wird ein
           Anmelde-Token im lokalen Speicher des Browsers abgelegt. Das ist für die Anmeldung
-          technisch erforderlich. Für Besucherinnen und Besucher der öffentlichen Seiten wird nichts
-          im Browser gespeichert.
+          technisch erforderlich. Zu jedem Benutzerkonto speichern wir außerdem den Zeitpunkt der
+          letzten Aktivität im Verwaltungsbereich; ihn sehen nur die Administratoren. So erkennen
+          wir nicht mehr genutzte Zugänge (Art. 6 Abs. 1 lit. f DSGVO). Für Besucherinnen und
+          Besucher der öffentlichen Seiten wird nichts im Browser gespeichert.
         </p>
 
         <h2>7. Newsletter</h2>

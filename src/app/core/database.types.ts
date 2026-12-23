@@ -145,7 +145,9 @@ export type Database = {
           created_at: string
           email: string | null
           id: string
+          last_active_at: string | null
           name: string | null
+          registered_at: string | null
           role: Database["public"]["Enums"]["app_role"]
         }
         Insert: {
@@ -153,7 +155,9 @@ export type Database = {
           created_at?: string
           email?: string | null
           id: string
+          last_active_at?: string | null
           name?: string | null
+          registered_at?: string | null
           role?: Database["public"]["Enums"]["app_role"]
         }
         Update: {
@@ -161,7 +165,9 @@ export type Database = {
           created_at?: string
           email?: string | null
           id?: string
+          last_active_at?: string | null
           name?: string | null
+          registered_at?: string | null
           role?: Database["public"]["Enums"]["app_role"]
         }
         Relationships: []
@@ -189,10 +195,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      complete_registration: { Args: never; Returns: undefined }
       has_role: {
         Args: { required_role: Database["public"]["Enums"]["app_role"] }
         Returns: boolean
       }
+      touch_activity: { Args: never; Returns: undefined }
       update_own_name: { Args: { new_name: string }; Returns: undefined }
     }
     Enums: {

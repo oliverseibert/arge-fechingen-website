@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService, ROLE_LABELS } from '../../core/auth.service';
 import { SeoService } from '../../core/seo.service';
 
@@ -146,6 +147,11 @@ export class AdminShell {
 
   constructor() {
     inject(SeoService).set({ title: 'Verwaltung', noindex: true });
+    // Beim Öffnen und bei jedem Seitenwechsel im Verwaltungsbereich
+    void this.auth.touchActivity();
+    this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
+      if (event instanceof NavigationEnd) void this.auth.touchActivity();
+    });
   }
 
   // Umbruch nur vor dem @, nicht mitten in der Adresse

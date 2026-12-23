@@ -7,6 +7,9 @@ import { Enums, Tables } from './database.types';
 export type AppRole = Enums<'app_role'>;
 export type Profile = Tables<'profiles'>;
 
+/** Aktivität höchstens so oft melden (ms) */
+const ACTIVITY_INTERVAL = 5 * 60_000;
+
 export const ROLE_LABELS: Record<AppRole, string> = {
   admin: 'Admin',
   content_creator: 'Redaktion',
@@ -27,6 +30,7 @@ export class AuthService {
   readonly isAdmin = computed(() => this.role() === 'admin');
 
   private initialized: Promise<void> | null = null;
+  private lastActivity = 0;
 
   /** Session und Profil laden (einmalig, nur im Browser). */
   init(): Promise<void> {
@@ -45,11 +49,14 @@ export class AuthService {
     const { error } = await this.supabase.required.auth.signInWithPassword({ email, password });
     if (error) throw error;
     await this.loadProfile();
+    // Nachholen, falls es beim Setzen des Passworts nicht geklappt hat
+    if (this.profile()?.registered_at === null) await this.completeRegistration();
   }
 
   async signOut(): Promise<void> {
     await this.supabase.required.auth.signOut();
     this.profile.set(null);
+    this.lastActivity = 0;
   }
 
   async sendPasswordReset(email: string): Promise<void> {
@@ -63,6 +70,21 @@ export class AuthService {
     const { error } = await this.supabase.required.auth.updateUser({ password });
     if (error) throw error;
     this.passwordRecovery.set(false);
+    await this.completeRegistration();
+  }
+
+  /** Einladung als angenommen vermerken; ein Fehler darf die Anmeldung nicht verhindern. */
+  private async completeRegistration(): Promise<void> {
+    const { error } = await this.supabase.required.rpc('complete_registration');
+    if (error) console.error('Registrierung konnte nicht vermerkt werden', error);
+  }
+
+  /** Letzte Aktivität vermerken (gedrosselt); Fehler stören die Arbeit nicht. */
+  async touchActivity(): Promise<void> {
+    if (Date.now() - this.lastActivity < ACTIVITY_INTERVAL) return;
+    this.lastActivity = Date.now();
+    const { error } = await this.supabase.required.rpc('touch_activity');
+    if (error) console.error('Aktivität konnte nicht vermerkt werden', error);
   }
 
   /** Eigenen Anzeigenamen ändern (leer = kein Name). */

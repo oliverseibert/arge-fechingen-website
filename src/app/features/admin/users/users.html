@@ -47,6 +47,7 @@
           <th scope="col">Rolle</th>
           <th scope="col">Status</th>
           <th scope="col">Angelegt</th>
+          <th scope="col">Letzte Aktivität</th>
           <th scope="col"><span class="visually-hidden">Aktionen</span></th>
         </tr>
       </thead>
@@ -113,13 +114,16 @@
               }
             </td>
             <td>
-              @if (user.active) {
-                <span class="badge badge-success">aktiv</span>
-              } @else {
+              @if (!user.active) {
                 <span class="badge badge-warning">deaktiviert</span>
+              } @else if (!user.registered_at) {
+                <span class="badge badge-primary">eingeladen</span>
+              } @else {
+                <span class="badge badge-success">aktiv</span>
               }
             </td>
             <td>{{ formatDateTime(user.created_at) }}</td>
+            <td>{{ formatDateTime(user.last_active_at) }}</td>
             <td>
               @if (!isSelf(user)) {
                 @if (user.active) {
