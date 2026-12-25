@@ -200,6 +200,7 @@ export type Database = {
         Args: { required_role: Database["public"]["Enums"]["app_role"] }
         Returns: boolean
       }
+      news_author_name: { Args: { news_slug: string }; Returns: string | null }
       touch_activity: { Args: never; Returns: undefined }
       update_own_name: { Args: { new_name: string }; Returns: undefined }
     }

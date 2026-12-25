@@ -39,6 +39,9 @@ export interface Crumb {
           @if (eyebrow()) {
             <span class="eyebrow">{{ eyebrow() }}</span>
           }
+          @if (byline()) {
+            <p class="byline">{{ byline() }}</p>
+          }
           <h1 id="page-title">
             {{ title() }}
             @if (accent()) {
@@ -119,6 +122,11 @@ export interface Crumb {
       max-width: 48rem;
       margin-top: var(--space-5);
     }
+    .byline {
+      margin: calc(var(--space-1) * -1) 0 var(--space-2);
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+    }
     h1 {
       margin: 0;
     }
@@ -136,6 +144,8 @@ export class PageHeader {
   /** Kursiv hervorgehobener Teil hinter dem Titel */
   readonly accent = input<string>();
   readonly eyebrow = input<string>();
+  /** Zeile unter dem Eyebrow, z. B. der Verfasser */
+  readonly byline = input<string>();
   readonly intro = input<string>();
   readonly crumbs = input<Crumb[]>([]);
   /** Name in den Brotkrumen, falls abweichend vom Titel */

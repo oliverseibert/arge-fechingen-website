@@ -4,6 +4,8 @@ import { SsrData } from '../core/ssr-data';
 import { Tables, TablesInsert, TablesUpdate } from '../core/database.types';
 
 export type News = Tables<'news'>;
+/** Beitrag samt öffentlichem Namen des Verfassers (null, wenn keiner hinterlegt ist) */
+export type NewsArticle = News & { author_name: string | null };
 export type NewsSummary = Pick<
   News,
   'id' | 'title' | 'slug' | 'teaser' | 'image_path' | 'image_alt' | 'published_at'
@@ -31,18 +33,17 @@ export class NewsService {
     });
   }
 
-  getPublishedBySlug(slug: string): Promise<News | null> {
+  getPublishedBySlug(slug: string): Promise<NewsArticle | null> {
     return this.ssrData.load(`news:${slug}`, async () => {
       const client = this.supabase.client;
       if (!client) return null;
-      const { data, error } = await client
-        .from('news')
-        .select('*')
-        .eq('slug', slug)
-        .eq('status', 'published')
-        .maybeSingle();
+      const [{ data, error }, author] = await Promise.all([
+        client.from('news').select('*').eq('slug', slug).eq('status', 'published').maybeSingle(),
+        client.rpc('news_author_name', { news_slug: slug }),
+      ]);
       if (error) throw error;
-      return data;
+      // Ohne Verfassername bleibt der Beitrag trotzdem lesbar
+      return data && { ...data, author_name: author.data ?? null };
     });
   }
 

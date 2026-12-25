@@ -31,8 +31,8 @@ import { AuthService, ROLE_LABELS } from '../../../core/auth.service';
             aria-describedby="profile-name-hint"
           />
           <span id="profile-name-hint" class="hint"
-            >Wird in der Verwaltung angezeigt. Leer lassen, um nur die E-Mail-Adresse zu
-            zeigen.</span
+            >Wird in der Verwaltung und öffentlich als Verfasser Ihrer Beiträge angezeigt. Bleibt
+            das Feld leer, steht dort kein Verfasser.</span
           >
         </div>
         <button type="submit" class="btn" [disabled]="saving() || form.pristine">

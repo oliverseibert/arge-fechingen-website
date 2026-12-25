@@ -31,6 +31,7 @@ import { Crumb, PageHeader } from '../../shared/page-header';
         <app-page-header
           [title]="item.title"
           [eyebrow]="formatDate(item.published_at)"
+          [byline]="item.author_name ? 'Von ' + item.author_name : undefined"
           [intro]="item.teaser ?? undefined"
           [crumbs]="crumbs"
         />
