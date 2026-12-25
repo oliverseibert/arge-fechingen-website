@@ -47,11 +47,13 @@
 
   @media (min-width: 48rem) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-columns: 35% minmax(0, 1fr);
     align-items: center;
 
+    // Feste Breite: sonst leitet sich die Breite über das Seitenverhältnis aus der Texthöhe ab
     .media {
-      align-self: stretch;
+      width: 100%;
+      min-height: 100%;
     }
 
     .body {
