@@ -9,11 +9,10 @@ import { Icon } from '../../shared/icon';
 import { PageHeader } from '../../shared/page-header';
 import { NewsletterForm } from '../newsletter/newsletter-form';
 import { SettingsService } from '../../data/settings.service';
-import { FeaturedPoster } from '../../shared/featured-poster';
 
 @Component({
   selector: 'app-news-list',
-  imports: [RouterLink, NewsletterForm, PageHeader, Icon, CrestMark, FeaturedPoster],
+  imports: [RouterLink, NewsletterForm, PageHeader, Icon, CrestMark],
   templateUrl: './news-list.html',
   styleUrl: './news-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

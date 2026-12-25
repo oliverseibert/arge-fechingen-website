@@ -7,8 +7,6 @@
 
 <div class="container section layout" [class.with-sidebar]="newsletterEnabled.value()">
   <section aria-label="Beiträge" class="main">
-    <app-featured-poster [compact]="true" />
-
     @if (news.isLoading()) {
       <p aria-live="polite">Neuigkeiten werden geladen …</p>
     } @else if (news.error()) {

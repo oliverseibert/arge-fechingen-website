@@ -12,7 +12,7 @@ export const FEATURED_POSTER = {
   visibleUntil: new Date('2027-01-03T22:00:00+01:00'),
 };
 
-/** Hervorgehobener Hinweis mit Plakat (Startseite, Neues, Termine). */
+/** Hervorgehobener Hinweis mit Plakat (Seite „Termine“). */
 @Component({
   selector: 'app-featured-poster',
   imports: [Icon, RouterLink],
