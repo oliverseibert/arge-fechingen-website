@@ -75,6 +75,16 @@
     object-fit: cover;
     transition: transform 0.5s var(--ease);
   }
+
+  // Handy: Bild vollständig zeigen statt auf 16:9 zuzuschneiden (wichtig bei Plakaten)
+  @media (max-width: 47.99rem) {
+    aspect-ratio: auto;
+
+    img {
+      display: block;
+      height: auto;
+    }
+  }
 }
 
 .news-item:hover .media img {
