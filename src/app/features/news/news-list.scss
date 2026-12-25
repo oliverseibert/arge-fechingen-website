@@ -35,30 +35,31 @@
 .news {
   display: grid;
   gap: var(--space-4);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+// Alle Beiträge gleich breit: Bild links, Text rechts (auf dem Handy untereinander)
 .news-item {
   padding: 0;
-}
-
-.featured {
-  grid-column: 1 / -1;
 
   @media (min-width: 48rem) {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
 
     .media {
-      aspect-ratio: auto;
-      min-height: 100%;
+      align-self: stretch;
+    }
+
+    .body {
+      padding: var(--space-5);
     }
 
     h2 {
-      font-size: 1.75rem;
+      font-size: 1.6rem;
     }
   }
 }
@@ -126,7 +127,6 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  margin-top: auto;
   padding-top: var(--space-2);
   font-weight: 600;
   color: var(--color-primary-ink);

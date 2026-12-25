@@ -27,8 +27,8 @@
         </div>
       } @else {
         <ul class="news">
-          @for (item of items; track item.id; let first = $first) {
-            <li class="card card-interactive news-item" [class.featured]="first">
+          @for (item of items; track item.id) {
+            <li class="card card-interactive news-item">
               <div class="media">
                 @if (supabase.publicImageUrl(item.image_path); as src) {
                   <img
