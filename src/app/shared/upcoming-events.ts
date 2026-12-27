@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject, input, resource } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { EventItem, EventsService } from '../data/events.service';
+import { Loaded } from '../core/preload';
+import { EventItem } from '../data/events.service';
 import {
   formatDay,
   formatEventEnd,
@@ -10,17 +11,15 @@ import {
 } from './format';
 import { Icon } from './icon';
 
-/** Liste der nächsten Termine aller Kategorien (Startseite, Neues). */
+/** Liste der nächsten Termine aller Kategorien (Startseite). */
 @Component({
   selector: 'app-upcoming-events',
   imports: [RouterLink, Icon],
   template: `
-    @if (events.isLoading()) {
-      <p class="muted" aria-live="polite">Termine werden geladen …</p>
-    } @else if (events.error()) {
+    @if (events().error) {
       <p class="alert alert-error" role="alert">Die Termine konnten nicht geladen werden.</p>
     } @else {
-      @let items = events.value() ?? [];
+      @let items = events().value ?? [];
       @if (items.length === 0) {
         <p class="muted empty">Derzeit stehen keine Termine an.</p>
       } @else {
@@ -155,16 +154,9 @@ import { Icon } from './icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UpcomingEvents {
-  private readonly eventsService = inject(EventsService);
-
-  readonly limit = input(6);
+  readonly events = input.required<Loaded<EventItem[]>>();
   /** Mehrspaltig, ohne Beschreibung */
   readonly compact = input(false);
-
-  protected readonly events = resource({
-    params: () => this.limit(),
-    loader: ({ params }) => this.eventsService.listUpcoming(params),
-  });
 
   protected readonly formatDay = formatDay;
   protected readonly formatShortWeekday = formatShortWeekday;

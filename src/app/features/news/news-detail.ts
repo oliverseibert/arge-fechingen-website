@@ -5,10 +5,10 @@ import {
   effect,
   inject,
   input,
-  resource,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NewsService } from '../../data/news.service';
+import { NewsArticle } from '../../data/news.service';
+import { Loaded } from '../../core/preload';
 import { SupabaseService } from '../../core/supabase.service';
 import { SeoService } from '../../core/seo.service';
 import { MarkdownPipe } from '../../shared/markdown.pipe';
@@ -20,14 +20,12 @@ import { Crumb, PageHeader } from '../../shared/page-header';
   selector: 'app-news-detail',
   imports: [RouterLink, MarkdownPipe, PageHeader, Icon],
   template: `
-    @if (news.isLoading()) {
-      <div class="container section"><p aria-live="polite">Wird geladen …</p></div>
-    } @else if (news.error()) {
+    @if (news().error) {
       <div class="container section">
         <p class="alert alert-error" role="alert">Der Beitrag konnte nicht geladen werden.</p>
       </div>
     } @else {
-      @if (news.value(); as item) {
+      @if (news().value; as item) {
         <app-page-header
           [title]="item.title"
           [eyebrow]="formatDate(item.published_at)"
@@ -78,24 +76,18 @@ import { Crumb, PageHeader } from '../../shared/page-header';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NewsDetail {
-  private readonly newsService = inject(NewsService);
   private readonly seo = inject(SeoService);
   private readonly responseInit = inject(RESPONSE_INIT, { optional: true });
   protected readonly supabase = inject(SupabaseService);
   protected readonly formatDate = formatDate;
   protected readonly crumbs: Crumb[] = [{ label: 'Neues', link: '/neues' }];
 
-  readonly slug = input.required<string>();
-
-  protected readonly news = resource({
-    params: () => this.slug(),
-    loader: ({ params }) => this.newsService.getPublishedBySlug(params),
-  });
+  /** Vor dem Seitenwechsel geladen, siehe app.routes.ts; null = nicht gefunden */
+  readonly news = input.required<Loaded<NewsArticle | null>>();
 
   constructor() {
     effect(() => {
-      if (this.news.isLoading()) return;
-      const item = this.news.value();
+      const { value: item, error } = this.news();
       if (item) {
         this.seo.set({
           title: item.title,
@@ -107,7 +99,7 @@ export class NewsDetail {
       } else {
         this.seo.set({ title: 'Beitrag nicht gefunden', noindex: true });
         // SSR: echter 404-Status für Suchmaschinen
-        if (this.responseInit && !this.news.error()) this.responseInit.status = 404;
+        if (this.responseInit && !error) this.responseInit.status = 404;
       }
     });
   }

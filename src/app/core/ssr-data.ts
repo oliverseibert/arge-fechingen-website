@@ -1,9 +1,18 @@
-import { Injectable, PendingTasks, TransferState, inject, makeStateKey } from '@angular/core';
+import {
+  Injectable,
+  PLATFORM_ID,
+  PendingTasks,
+  TransferState,
+  inject,
+  makeStateKey,
+} from '@angular/core';
+import { isPlatformServer } from '@angular/common';
 
 /** Lädt Daten einmal (SSR/Prerender) und übergibt sie per TransferState an den Browser. */
 @Injectable({ providedIn: 'root' })
 export class SsrData {
   private readonly transferState = inject(TransferState);
+  private readonly isServer = isPlatformServer(inject(PLATFORM_ID));
   private readonly pendingTasks = inject(PendingTasks);
 
   load<T>(key: string, loader: () => Promise<T>): Promise<T> {
@@ -16,7 +25,8 @@ export class SsrData {
     // PendingTasks: Rendern wartet (zoneless) auf das Ergebnis
     return this.track(async () => {
       const value = await loader();
-      this.transferState.set(stateKey, value);
+      // Nur vom Server zum Browser; im Browser sonst veraltete Daten beim nächsten Aufruf
+      if (this.isServer) this.transferState.set(stateKey, value);
       return value;
     });
   }

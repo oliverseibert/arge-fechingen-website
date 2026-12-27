@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Loaded } from '../../core/preload';
+import { EventItem } from '../../data/events.service';
 import { SeoService } from '../../core/seo.service';
 import { CrestMark } from '../../shared/crest-mark';
 import { Icon, IconName } from '../../shared/icon';
@@ -20,6 +22,9 @@ interface QuickLink {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Home {
+  /** Nächste Termine; vor dem Seitenwechsel geladen, siehe app.routes.ts */
+  readonly events = input.required<Loaded<EventItem[]>>();
+
   protected readonly links: QuickLink[] = [
     {
       path: '/neues',

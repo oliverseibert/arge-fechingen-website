@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject, resource } from '@angular/core';
-import { EventsService } from '../../data/events.service';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { EventItem } from '../../data/events.service';
+import { Loaded } from '../../core/preload';
 import { SeoService } from '../../core/seo.service';
 import { EventOverview } from '../../shared/event-overview';
 import { PageHeader } from '../../shared/page-header';
@@ -12,11 +13,8 @@ import { PageHeader } from '../../shared/page-header';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Jubilaeum {
-  private readonly eventsService = inject(EventsService);
-
-  protected readonly events = resource({
-    loader: () => this.eventsService.listByCategory('jubilaeum_2027'),
-  });
+  /** Vor dem Seitenwechsel geladen, siehe app.routes.ts */
+  readonly events = input.required<Loaded<EventItem[]>>();
 
   constructor() {
     inject(SeoService).set({

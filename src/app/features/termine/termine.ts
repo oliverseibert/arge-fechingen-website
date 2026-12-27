@@ -1,12 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  resource,
-  signal,
-} from '@angular/core';
-import { EVENT_CATEGORIES, EventCategory, EventsService } from '../../data/events.service';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { EVENT_CATEGORIES, EventCategory, EventItem } from '../../data/events.service';
+import { Loaded } from '../../core/preload';
 import { SeoService } from '../../core/seo.service';
 import { EventOverview } from '../../shared/event-overview';
 import { FeaturedPoster } from '../../shared/featured-poster';
@@ -22,19 +16,18 @@ type Filter = EventCategory | 'alle';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Termine {
-  private readonly eventsService = inject(EventsService);
-
   protected readonly filters: { value: Filter; label: string }[] = [
     { value: 'alle', label: 'Alle' },
     ...EVENT_CATEGORIES,
   ];
   protected readonly filter = signal<Filter>('alle');
 
-  protected readonly events = resource({ loader: () => this.eventsService.listAllPublic() });
+  /** Vor dem Seitenwechsel geladen, siehe app.routes.ts */
+  readonly events = input.required<Loaded<EventItem[]>>();
 
   protected readonly filtered = computed(() => {
     const filter = this.filter();
-    const all = this.events.value() ?? [];
+    const all = this.events().value ?? [];
     return filter === 'alle' ? all : all.filter((e) => e.category === filter);
   });
 

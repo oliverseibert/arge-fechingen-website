@@ -21,9 +21,7 @@
     }
   </div>
 
-  @if (events.isLoading()) {
-    <p aria-live="polite">Termine werden geladen …</p>
-  } @else if (events.error()) {
+  @if (events().error) {
     <p class="alert alert-error" role="alert">
       Die Termine konnten nicht geladen werden. Bitte versuchen Sie es später erneut.
     </p>
