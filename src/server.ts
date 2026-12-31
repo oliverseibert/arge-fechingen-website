@@ -6,23 +6,24 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { buildSitemap } from './sitemap';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
+/** Verzeichnis aller Seiten für Suchmaschinen */
+app.get('/sitemap.xml', (_req, res, next) => {
+  buildSitemap()
+    .then((xml) =>
+      res
+        .type('application/xml')
+        .set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400')
+        .send(xml),
+    )
+    .catch(next);
+});
 
 /**
  * Serve static files from /browser
